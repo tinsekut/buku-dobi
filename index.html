@@ -36,7 +36,7 @@ button,a,label,[data-o],[data-t]{-webkit-tap-highlight-color:transparent;touch-a
 h1,h2,h3,h4{margin:0;line-height:1.15;font-family:var(--hd);font-weight:700}
 a{color:var(--link)}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}:is(.side,.bar,.hero,.nx,.payband,.cart .head) :focus-visible{outline-color:#fff}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}:is(.side,.bar,.hero,.nx,.svb.on,.payband,.cart .head) :focus-visible{outline-color:#fff}
 .mute{color:var(--mute)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 .note{font-size:13px;color:var(--mute);text-wrap:pretty}
 .al .g,.payband h3,.gb b,.btn,.chip,dialog h2,h2.q{text-wrap:balance}.qs small{text-wrap:balance}.gb small{text-wrap:pretty}
@@ -120,7 +120,7 @@ label.btn{color:var(--ink)}label.btn.pri{color:#fff}
 .pill{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--okt);color:var(--ok);white-space:nowrap}
 .pill.d{background:var(--redt);color:var(--bad)}.pill.w{background:var(--ambt);color:var(--warn)}
 .banner{background:var(--ambt);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;margin-bottom:16px}
-.banner.row{justify-content:space-between}
+.banner.row{justify-content:space-between}.banner.row>span:first-child{flex:1 1 150px}
 /* today */
 .hero{background:var(--blue);color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:28px;align-items:center;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgb(255 255 255/.06);pointer-events:none}
@@ -402,6 +402,10 @@ button.al{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 .stp .on>*{border-color:var(--blue);background:var(--blue);color:#fff}.stp .on i{background:var(--aqua);color:var(--aquak)}.stp .fin>*{color:var(--blue2);border-color:var(--blue2)}.stp .fin i{background:var(--bluet)}
 h2.q{font-size:24px;margin-bottom:4px}.gs{max-width:760px}.gs.form,.gs .form{display:grid;gap:16px}.gs input,.gs .step button{min-height:52px;font-size:18px}
 .fl{display:grid;gap:6px;align-content:start;font-size:14px;font-weight:600;color:var(--mute)}.fl .btn{color:var(--ink)}.fl .btn.on{color:var(--blue2)}.step.big{grid-template-columns:56px minmax(0,1fr) 56px}
+html:has(.svb.on){scroll-padding-bottom:110px}.svb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}.svb b{display:none}.svb:not(.on) .btn:not(.pri){display:none}
+.svb.on{position:sticky;bottom:12px;z-index:5;background:var(--deep);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 10px 30px rgb(0 0 0/.25)}.svb.on b{display:block;flex:1 1 180px}
+.svb.on .btn:not(.pri){background:transparent;color:#fff;border-color:rgb(255 255 255/.3)}.svb.on .pri{background:var(--aqua);border-color:var(--aqua);color:var(--aquak)}
+.ulc{margin:0;padding-left:20px;display:grid;gap:4px;font-weight:600}.bz{width:100%;table-layout:fixed}.bz td,.bz th{padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.bz small{display:block;color:var(--mute);font-size:13px}
 .nx{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;margin-top:16px;background:var(--deep);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 10px 30px rgb(0 0 0/.25)}
 .nx .t{flex:1}.nx small{display:block;font-size:13px;color:#c9d2ee;line-height:1.2}.nx b{font-family:var(--hd);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.nx .btn{min-height:54px;font-size:17px}.nx .btn:not(.hot){background:transparent;color:#fff;border-color:rgb(255 255 255/.3)}.nx .hot{min-width:150px}
 .gl .cl{grid-template-columns:minmax(0,1fr) 140px 84px 44px;font-size:16px}.rmv{padding:0;font-size:20px;min-height:44px}
@@ -413,8 +417,8 @@ h2.q{font-size:24px;margin-bottom:4px}.gs{max-width:760px}.gs.form,.gs .form{dis
 .fnd.big{display:flex;gap:8px;margin-bottom:16px}.fnd.big input{min-height:58px;font-size:18px;flex:1}.fnd.big+.card~.card{margin-top:16px}
 .pk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.pk:last-child{border-bottom:0}.pk .no{font:800 18px var(--hd);background:var(--soft);border-radius:12px;padding:10px 12px;white-space:nowrap}.pk .g{overflow-wrap:anywhere}.pk .g b{font-size:18px}.pk small{display:block;font-size:14px;color:var(--mute)}.pk small span.bad{color:var(--bad);font-weight:700}.pk small span.ok{color:var(--ok);font-weight:700}.pk .nt{color:var(--warn);font-weight:700}.pk .btn{min-height:52px;min-width:120px}.pk .ab{display:flex;gap:8px}
 .res{font:700 24px/1.3 var(--hd);margin:0}.gd{display:grid;gap:14px}.gd h3{font-size:18px}.gd ol{margin:4px 0 0;padding-left:22px}
-body:has(.nx) .toast{bottom:104px}.bk{display:none}
-@media(max-width:900px){body:has(.nx) .toast{bottom:calc(168px + var(--sab))}.nx{bottom:calc(80px + var(--sab))}}
+body:has(.nx) .toast,body:has(.svb.on) .toast{bottom:104px}.bk{display:none}
+@media(max-width:900px){body:has(.nx) .toast{bottom:calc(168px + var(--sab))}body:has(.svb.on) .toast{bottom:calc(196px + var(--sab))}.nx,.svb.on{bottom:calc(80px + var(--sab))}html:has(.svb.on){scroll-padding-bottom:calc(200px + var(--sab))}.svb.on{padding:10px 12px}.svb.on b{flex-basis:100%}.svb.on .btn{flex:1 1 0;padding-inline:8px;font-size:15px}}
 @media(max-width:600px){.tc{font-size:14px}.tc th,.tc td{padding-inline:5px}.go4{grid-template-columns:minmax(0,1fr);gap:12px}.gb{min-height:92px;padding:14px 16px;gap:14px}.gb b{font-size:19px;letter-spacing:-.015em}.gb .gi{width:52px;height:52px;border-radius:16px}
 .stp li>*{flex-direction:column;gap:2px;font-size:13px;min-height:60px}.nx{bottom:calc(80px + var(--sab));padding-left:14px;gap:8px}.nx b{font-size:20px}.nx .btn{padding:8px 14px}.nx .hot{min-width:112px}.bk{display:inline;font-size:26px;line-height:1}.bt2{display:none}
 .gl .cl{grid-template-columns:minmax(0,1fr) 124px 40px}.gl .cl .n{grid-row:2;grid-column:2;text-align:center}.gl .rmv{grid-row:1;grid-column:3}
@@ -512,11 +516,12 @@ const KEY={orders:'ord',tx:'tx',cust:'cust',closings:'clo',arc:'arc',stock:'stk'
 let db=null,memo={v:-1};
 
 /* ---------- derived data ---------- */
-const cfg=()=>{const s=S.set||{};
+const cfgOf=s=>{
  const acc=(Array.isArray(s.acc)&&s.acc.length?s.acc:DEFACC).filter(a=>a&&typeof a.id==='string').map(a=>({id:a.id,name:String(a.name||a.id)}));
  if(!acc.some(a=>a.id==='tunai'))acc.unshift({id:'tunai',name:'Tunai'});
  const open={};for(const a of acc)open[a.id]=num(s.open?.[a.id]);
  return{biz:s.biz||'Dobi Saya',owner:s.owner||'',reg:s.reg||'',phone:s.phone||'',addr:s.addr||'',acc,open,svc:(s.svc&&s.svc.length?s.svc:DEFSVC).map(x=>({...x,days:sdays(x)})),qr:S.qrUrl?'1':'',pin:s.pin&&s.pin.h?s.pin:null,printW:s.printW===80?80:58,openDate:/^\d{4}-\d{2}-\d{2}$/.test(s.openDate||'')?s.openDate:'',target:Math.max(0,num(s.target)),capital:Math.max(0,num(s.capital)),float:Math.max(0,num(s.float)),foot:String(s.foot||''),staff:(Array.isArray(s.staff)?s.staff:[]).filter(x=>typeof x==='string'&&x.trim()),sdisc:!!s.sdisc}};
+const cfg=()=>cfgOf(S.set||{});
 const own=()=>!S.prev&&(!cfg().pin||S.unlocked);
 const billOwe=()=>r2([...S.bil.values()].filter(b=>!b.paid).reduce((s,b)=>s+num(b.amt),0));
 const lowS=x=>num(x.qty)<=num(x.min);
@@ -567,7 +572,7 @@ function receipt(o){
 }
 
 /* ---------- storage: IndexedDB on this device ---------- */
-const APP_VER='2026-12-24c';
+const APP_VER='2026-12-24d';
 const STORES=['orders','tx','cust','closings','arc','app','blobs','stock','bills','tasks','sync','outbox','tomb'];
 let idb=null;const bc='BroadcastChannel' in self?new BroadcastChannel('buku-dobi'):null;
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('buku-dobi',3);r.onupgradeneeded=()=>{for(const n of STORES)if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n)};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();location.reload()};res(d)};r.onerror=()=>rej(r.error);r.onblocked=()=>{const v=$('#view');if(v)v.innerHTML='<div class="load">Tutup tetingkap atau tab Buku Dobi yang lain supaya storan boleh dikemas kini.</div>'}})}
@@ -619,7 +624,7 @@ async function saveFile(file){
 function mapOf(col){return S[KEY[col]]}
 /* far = the change came from another device: do not redraw under someone who is typing */
 const typing=()=>{const a=document.activeElement;return !!a&&a.matches('input:not([type=checkbox]),textarea,select')&&$('#view').contains(a)};
-function bump(far){S.ver++;if(far&&typing())S.defer=true;else sched()}
+function bump(far){S.ver++;if(S.ready&&!S.dOk)dLoad();dSame();if(far&&typing())S.defer=true;else sched()}
 document.addEventListener('focusout',()=>{if(S.defer)setTimeout(()=>{if(S.defer&&!typing()){S.defer=false;sched()}},150)});
 
 /* Every synced record keeps the time each field last changed (_f; '*' = the whole record), so two devices can
@@ -742,7 +747,7 @@ async function applyRows(rows,next,seen){
   if(op!=='set'&&op!=='update')continue;
   if(op==='set'&&tm&&(j.f?.['*']||0)<=tm)continue;
   let o;
-  if(col==='app'&&op==='set'&&S.sy.join){o={...(S.set||{}),...mergeRec('app',null,'set',t,j)};S.sy.join=false}
+  if(col==='app'&&op==='set'&&S.sy.join){o={...ownSet(),...mergeRec('app',null,'set',t,j)};S.sy.join=false}
   else o=mergeRec(col,cur,op,t,j);
   if(o){w.set(p,o);n++}
  }
@@ -774,7 +779,7 @@ async function firstSync(){
  if(S.set)add('app/settings',S.set,'app');
  for(const col of SYCOL)for(const r of mapOf(col).values())if(!r.sample)add(col+'/'+r.id,r,col);
  for(const [p,t] of S.tomb)if((seen.get(p)||0)<t)rows.push(rowOf(t,p,'delete',{}));
- await pushRows(rows);sy.seeded=true;sy.join=false;await saveSy();await put('app','meta',{...(S.meta||{}),synced:true});return n;
+ await pushRows(rows);if(sy.mine)await joinSet(sy);sy.seeded=true;sy.join=false;await saveSy();await put('app','meta',{...(S.meta||{}),synced:true});return n;
 }
 async function syncNow(man){
  if(!S.sy?.on||!idb||syncing)return;
@@ -789,7 +794,7 @@ async function syncNow(man){
  try{if(navigator.locks)await navigator.locks.request('bd-sync',{ifAvailable:true},async l=>{if(l)await run();else ran=false});else await run();
   if(ran&&got)toast(`${got} perubahan diterima dari peranti lain.`);else if(ran&&man)toast('Semua peranti sudah selaras.')}
  catch(e){syncErr=e?.message||'Segerak gagal.'}
- finally{syncing=false;paintSync()}
+ finally{syncing=false;paintSync();askBeza()}
 }
 function syncSoon(ms){clearTimeout(syTimer);if(S.sy?.on)syTimer=setTimeout(()=>syncNow(),ms||1500)}
 setInterval(()=>{if(S.sy?.on&&document.visibilityState==='visible')syncNow()},60000);
@@ -797,7 +802,7 @@ addEventListener('online',()=>syncSoon());document.addEventListener('visibilityc
 async function syncConnect(text){
  const [url,k]=text.trim().split('|').map(x=>x.trim());
  if(!URLRX.test(url||'')||(k&&k.length<16)){toast('Tampal alamat skrip yang bermula dengan https://script.google.com/macros/s/ dan berakhir dengan /exec, atau kod sambungan dari peranti pertama.');return false}
- const old=S.sy||{},sy={on:true,url,key:k||(old.url===url&&old.key)||newKey(),dev:'d'+uid(),name:DEVN(),row:2,seeded:false,devs:{},join:!S.meta?.synced};
+ const old=S.sy||{},sy={on:true,url,key:k||(old.url===url&&old.key)||newKey(),dev:'d'+uid(),name:DEVN(),row:2,seeded:false,devs:{},join:!S.meta?.synced};if(sy.join){const m=old.mine||preJoin();if(m)sy.mine=m}S.bz=0;
  if(old.dv!==undefined&&old.url===url)sy.dv=old.dv;
  try{await api(sy,{op:'ping'})}catch(e){syncErr=e.message;paintSync();toast(e.message);return false}
  S.sy=sy;S.f.sy='';syncErr='';await itx(['sync','outbox'],t=>{t.objectStore('sync').put(sy,'state');t.objectStore('outbox').clear()});S.out=0;bc?.postMessage(1);
@@ -948,7 +953,7 @@ function V_utama(){
 }
 
 /* ---------- counter: take in laundry ---------- */
-const newK=()=>({q:{},name:'',phone:'',adj:'',note:'',due:'',bags:'1',pm:'',amt:'',dp:0});
+const newK=()=>({id:uid(),q:{},name:'',phone:'',adj:'',note:'',due:'',bags:'1',pm:'',amt:'',dp:0});
 const SVI=u=>({kg:'mesin',pasang:'kasut',pesanan:'api'}[u]||'baju');
 const SVC=u=>({kg:'',pesanan:'d',helai:'w'}[u]??'n');
 function kLines(){return cfg().svc.filter(s=>num(S.k.q[s.id])>0).map(s=>({...s,q:num(S.k.q[s.id])}))}
@@ -976,7 +981,7 @@ const kDsc=()=>S.k.dp?'p'+S.k.dp:/^-[12]$/.test(S.k.adj)?S.k.adj.slice(1):'';
 function V_terima(){
  if(!S.k)S.k=newK();const c=cfg(),k=S.k,{ls}=kTot(),t=today(),nt=D().orders.filter(o=>(o.inAt||'').slice(0,10)===t);
  const names=[...S.cust.values()].sort((a,b)=>a.name.localeCompare(b.name));
- return `<div class="pos"><div><div class="tiles">${svcSort().map(s=>{const q=num(k.q[s.id]);return `<button type="button" class="tile ${q?'in':''}" data-add="${esc(s.id)}" aria-label="Tambah ${esc(s.name)}"><span class="ci ${SVC(s.unit)}">${ic(SVI(s.unit))}</span><span class="q" id="kt_${esc(s.id)}" ${q?'':'hidden'}>${qty(q)}</span><span class="nm">${esc(s.name)}</span><span class="rw"><span class="pr">${rm(num(s.price))}</span><span class="st">/ ${esc(s.unit)} · ${s.days===0?'hari sama':s.days+' hari'}</span></span></button>`}).join('')}</div>
+ return `${kOld()}<div class="pos"><div><div class="tiles">${svcSort().map(s=>{const q=num(k.q[s.id]);return `<button type="button" class="tile ${q?'in':''}" data-add="${esc(s.id)}" aria-label="Tambah ${esc(s.name)}"><span class="ci ${SVC(s.unit)}">${ic(SVI(s.unit))}</span><span class="q" id="kt_${esc(s.id)}" ${q?'':'hidden'}>${qty(q)}</span><span class="nm">${esc(s.name)}</span><span class="rw"><span class="pr">${rm(num(s.price))}</span><span class="st">/ ${esc(s.unit)} · ${s.days===0?'hari sama':s.days+' hari'}</span></span></button>`}).join('')}</div>
   <p class="note" style="margin:12px 0 0">Servis paling kerap di atas. Untuk kg, taip berat sebenar dalam pesanan. Harga dan servis diubah di Tetapan.</p></div>
  <form class="cart" id="kf" novalidate><div class="head">${ic('resit')}<h3>Pesanan baru</h3>${ls.length||k.name?'<button type="button" class="btn sm" data-act="kclear">Kosongkan</button>':''}</div><div class="body">
   <div>${ls.length?ls.map(l=>`<div class="cl"><span><b>${esc(l.name)}</b><small>${rm(num(l.price))} / ${esc(l.unit)}</small></span><div class="step"><button type="button" data-kq="-1" data-id="${esc(l.id)}" aria-label="Kurang">−</button><input id="kq_${esc(l.id)}" data-kqi="${esc(l.id)}" inputmode="decimal" value="${esc(k.q[l.id])}" aria-label="${esc(l.name)}"><button type="button" data-kq="1" data-id="${esc(l.id)}" aria-label="Tambah">+</button></div><b class="n" id="kl_${esc(l.id)}">${rm(r2(l.q*num(l.price)))}</b></div>`).join(''):'<p class="empty">Tekan servis untuk mula.</p>'}</div>
@@ -1002,9 +1007,9 @@ async function kSave(){
  if(!name){toast('Isi nama pelanggan dahulu.');$('#k_name').focus();return}
  kBusy=true;try{
   const c=await custFor(name,phone);if(!c)return;
-  const got=k.amt===''?pay:r2(num(k.amt)),rnd=k.pm==='tunai'&&got>=pay-0.004?r2(pay-tot):0,a=k.pm?Math.min(r2(tot+rnd),Math.max(0,got)):0,id='o'+uid();
+  const got=k.amt===''?pay:r2(num(k.amt)),rnd=k.pm==='tunai'&&got>=pay-0.004?r2(pay-tot):0,a=k.pm?Math.min(r2(tot+rnd),Math.max(0,got)):0,id='o'+(k.id&&!S.ord.has('o'+k.id)?k.id:uid());
   const o={...nextNo(),st:'masuk',inAt:stamp(),doneAt:'',outAt:'',cid:c.id,cname:c.name,phone:phone||c.phone||'',items:ls.map(l=>({s:l.id,n:l.name,u:l.unit,p:num(l.price),q:l.q})),adj,...(rnd?{rnd}:{}),total:r2(tot+rnd),due:kDue(ls),note:k.note.trim(),bags:Math.max(1,Math.min(20,Math.round(num(k.bags))||1)),pays:a>0?[{a,m:k.pm,d:today(),...wb()}]:[],...wb()};
-  if(await put('orders',id,o)){const chg=k.pm==='tunai'&&got>pay?r2(got-pay):0;S.k=newK();render();window.scrollTo(0,0);openModal('done',{id,chg})}
+  if(await put('orders',id,o)){const chg=k.pm==='tunai'&&got>pay?r2(got-pay):0;S.k=newK();S.kr='';dKeep();render();window.scrollTo(0,0);openModal('done',{id,chg})}
  }finally{kBusy=false}
 }
 function M_done(p){
@@ -1202,7 +1207,7 @@ function V_operasi(){
  const tk=openTasks().filter(x=>x.due<=t),low=[...S.stk.values()].filter(lowS).sort((a,b)=>num(a.qty)-num(b.qty)),nt=D().orders.filter(o=>o.st!=='batal'&&(o.inAt||'').slice(0,10)===t).length,closed=S.clo.has(t);
  const none=fq?'Tiada pesanan yang sepadan.':{kerja:'Tiada cucian perlu disiapkan hari ini.',nanti:'Tiada cucian untuk hari berikutnya.',siap:'Tiada pesanan menunggu diambil.',hutang:'Tiada hutang. Pesanan yang sudah diambil semuanya dibayar.'}[wd?'nanti':f];
  return `<div class="tool opt"><div class="fnd"><input type="search" id="fq" data-b="fq" value="${esc(S.f.fq||'')}" autocomplete="off" enterkeyhint="search" placeholder="Nombor tag, nama atau telefon" aria-label="Cari pesanan">${canScan?`<button class="btn" data-act="scan" aria-label="Imbas tag">${ic('kamera')}</button>`:''}</div>
-  <a class="btn pri" href="#terima">${ic('plus')} Pesanan baru</a><button class="btn" data-new="out">${ic('out')} Belanja</button><button class="btn" data-new="in">${ic('duit')} Duit masuk</button><a class="btn ${closed?'':'red'}" href="#tutup">${ic('tutup')} ${closed?'Sudah ditutup':'Tutup kedai'}</a></div>
+  ${kBtn()}<button class="btn" data-new="out">${ic('out')} Belanja</button><button class="btn" data-new="in">${ic('duit')} Duit masuk</button><a class="btn ${closed?'':'red'}" href="#tutup">${ic('tutup')} ${closed?'Sudah ditutup':'Tutup kedai'}</a></div>
  <div class="qs" role="group" aria-label="Baris kerja">${cards.map(([k,n,a,s])=>`<button data-qf="${k}" class="${!fq&&!wd&&f===k?'on':''} ${k==='kerja'&&late?'al':''}" aria-pressed="${!fq&&!wd&&f===k}"><span>${n}</span><b>${a.length}</b><small>${s}</small></button>`).join('')}</div>
  <div class="grid g21"><section class="card opq"><h3>${ttl} <small>${list.length?`${list.length} pesanan`:''}</small>${fq||wd?'<button class="btn sm" data-act="qclr">Tunjuk semua</button>':''}</h3>${list.length?list.slice(0,60).map(opLi).join('')+(list.length>60?`<p class="note">dan ${list.length-60} lagi di papan pesanan.</p>`:''):`<p class="empty">${none}</p>`}</section>
  <div class="stk"><section class="card"><h3>${ic('jam')} Beban 7 hari <small>bilangan pesanan</small></h3><div class="wl">${days.map((x,i)=>`<button data-wd="${x.d}" class="${wd===x.d?'on':''} ${i?'':'now'}" aria-pressed="${wd===x.d}" title="${fdate(x.d)}: ${x.n} pesanan, ${qty(x.kg)} kg"><b>${x.n||''}</b><span class="b"><i style="height:${x.n/mx*100}%"></i></span><span>${i?DAY[dobj(x.d).getDay()].slice(0,3):'Kini'}</span><small>${x.kg?qty(Math.round(x.kg))+' kg':''}</small></button>`).join('')}</div><p class="note" style="margin:10px 0 0">Ikut tarikh siap. Tekan satu hari untuk tapis senarai.</p></section>
@@ -1383,8 +1388,7 @@ function V_tutup(){
 }
 
 function V_tetapan(){
- if(!S.draft){const c=cfg();S.draft=JSON.parse(JSON.stringify({biz:c.biz,owner:c.owner,reg:c.reg,phone:c.phone,addr:c.addr,acc:c.acc.map(a=>({...a,open:c.open[a.id]||0})),svc:c.svc,printW:c.printW,openDate:c.openDate,target:c.target||'',capital:c.capital||'',float:c.float||'',foot:c.foot,staff:c.staff.join(', '),sdisc:c.sdisc?'1':''}))}
- const d=S.draft,hasSample=[...S.ord.values(),...S.tx.values(),...S.cust.values(),...S.stk.values(),...S.bil.values()].some(x=>x.sample),used=usedAcc(),pin=cfg().pin;
+ const d=setOpen(),hasSample=[...S.ord.values(),...S.tx.values(),...S.cust.values(),...S.stk.values(),...S.bil.values()].some(x=>x.sample),used=usedAcc(),pin=cfg().pin;
  return `<div class="grid" style="margin-top:0">
  <section class="card"><h3>Maklumat kedai</h3><div class="form" id="setf">
   <label>Nama kedai<input id="s_biz" data-d="biz" value="${esc(d.biz)}"></label>
@@ -1410,7 +1414,7 @@ function V_tetapan(){
   <div class="row"><button class="btn" data-act="lock">Lihat mod pekerja</button><button class="btn" data-act="guide">${ic('resit')} Cara guna untuk kaunter</button></div>
   <h4 class="sub">PIN pemilik</h4>${!canPin()?'<p class="note" style="margin:0">PIN perlukan sambungan selamat (https atau localhost).</p>':pin?'<p style="margin:0 0 10px">PIN aktif. App dibuka dalam mod pekerja. Untung rugi, laporan, tetapan dan padam rekod perlukan PIN.</p><div class="row"><button class="btn" data-act="pinset">Tukar PIN</button><button class="btn bad" data-act="pinoff">Buang PIN</button></div>':'<p style="margin:0 0 10px">Untuk kedai yang ada pekerja. Pekerja boleh ambil pesanan dan bayaran tanpa nampak untung rugi atau memadam rekod.</p><button class="btn pri" data-act="pinset">Tetapkan PIN</button>'}
   <p class="note" style="margin:10px 0 0">PIN menghalang akses biasa di kaunter. Ia bukan penyulitan: data masih dalam peranti ini.</p></section></div>
- <div class="row" style="margin-top:16px"><button class="btn pri" data-act="saveset" ${S.ro?'disabled':''}>Simpan tetapan</button><button class="btn" data-act="resetset">Batal perubahan</button></div>
+ ${setBar()}
  <section class="card" style="margin-top:16px" id="sync"><h3>${ic('sync')} Segerak telefon dan komputer</h3><div id="syBody">${syncHtml()}</div></section>
  <section class="card" style="margin-top:16px"><h3>QR DuitNow kedai</h3>${V_qr()}</section>
  <section class="card" style="margin-top:16px"><h3>Data & sandaran</h3>
@@ -1499,13 +1503,13 @@ async function restoreAll(){
  const toBlob=s=>{try{const [h,b64]=s.split(',');const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:h.slice(5).split(';')[0]})}catch(_){return null}};
  const qr=d.qr?toBlob(d.qr):null,imgs=Object.entries(d.imgs||{}).map(([k,v])=>[k,toBlob(v)]).filter(x=>x[1]);
  const sets={orders:d.orders,tx:d.tx,cust:d.cust,closings:d.closings,arc:d.arc,stock:d.stock,bills:d.bills,tasks:d.tasks||[]};
- if(WEB){try{await webClear(false);const a=[];for(const [c,x] of Object.entries(sets))for(const y of x){const {id,arc,img,...r}=y;a.push([c,id,r])}await wall(a,x=>wset(...x));if(d.settings)await wset('app','settings',{...d.settings,qr:S.set?.qr});await wset('app','meta',{lastBackup:d.at||stamp(),restoredAt:stamp()})}catch(e){fail(e);return}S.restore=null;closeModal();toast('Sandaran dipulihkan.');location.hash='utama';return}
+ if(WEB){try{await webClear(false);const a=[];for(const [c,x] of Object.entries(sets))for(const y of x){const {id,arc,img,...r}=y;a.push([c,id,r])}await wall(a,x=>wset(...x));if(d.settings)await wset('app','settings',{...d.settings,qr:S.set?.qr});await wset('app','meta',{lastBackup:d.at||stamp(),restoredAt:stamp()})}catch(e){fail(e);return}S.restore=null;setDrop();dKeep();closeModal();toast('Sandaran dipulihkan.');location.hash='utama';return}
  try{await itx(STORES,t=>{
   for(const [st,arr] of Object.entries(sets)){const o=t.objectStore(st);o.clear();for(const x of arr){const c={...x};delete c.id;delete c.arc;o.put(c,x.id)}}
   const a=t.objectStore('app');for(const n of ['sync','outbox','tomb'])t.objectStore(n).clear();a.clear();if(d.settings)a.put(d.settings,'settings');a.put({lastBackup:d.at||stamp(),restoredAt:stamp()},'meta');
   const b=t.objectStore('blobs');b.clear();if(qr)b.put(qr,'qr');for(const [k,v] of imgs)b.put(v,k);
  })}catch(e){fail(e);return}
- S.restore=null;closeModal();await loadAll();bc?.postMessage(1);toast('Sandaran dipulihkan.');location.hash='utama';
+ S.restore=null;setDrop();dKeep();closeModal();await loadAll();bc?.postMessage(1);toast('Sandaran dipulihkan.');location.hash='utama';
 }
 /* ---------- delete data ---------- */
 function M_wipe(k){
@@ -1519,10 +1523,10 @@ function M_wipe(k){
 async function wipe(){
  const k=S.modal?.arg;if(!can()||!wpOk($('#wp_t')?.value||''))return;
  const rec=['orders','tx','cust','closings','arc','stock','bills','tasks','sync','outbox','tomb'],st=k==='all'?STORES:[...rec,'blobs'];
- if(WEB){try{await webClear(k==='all')}catch(e){fail(e);return}if(k==='all')S.unlocked=false;S.draft=null;S.f={};closeModal();toast(k==='all'?'Buku Dobi sudah diset semula.':'Semua rekod sudah dipadam.');location.hash='utama';return}
+ if(WEB){try{await webClear(k==='all')}catch(e){fail(e);return}if(k==='all')S.unlocked=false;S.k=null;setDrop();dKeep();S.f={};closeModal();toast(k==='all'?'Buku Dobi sudah diset semula.':'Semua rekod sudah dipadam.');location.hash='utama';return}
  try{await itx(st,t=>{for(const n of rec)t.objectStore(n).clear();if(k==='all'){t.objectStore('app').clear();t.objectStore('blobs').clear()}else{const bs=t.objectStore('blobs'),r=bs.getAllKeys();r.onsuccess=()=>{for(const x of r.result)if(x!=='qr')bs.delete(x)}}})}catch(e){fail(e);return}
  if(k==='all')S.unlocked=false;
- S.draft=null;S.f={};closeModal();await loadAll();bc?.postMessage(1);
+ S.k=null;setDrop();dKeep();S.f={};closeModal();await loadAll();bc?.postMessage(1);
  toast(k==='all'?'Buku Dobi sudah diset semula.':'Semua rekod sudah dipadam.');location.hash='utama';
 }
 /* ---------- install ---------- */
@@ -1697,7 +1701,7 @@ const needWho=()=>!own()&&cfg().staff.length>1&&!me();
 const prevBar=()=>S.prev?'<div class="banner pv"><span>Ini pratonton mod pekerja.</span><button class="btn sm" data-act="unlock">Kembali ke mod pemilik</button></div>':'';
 const whoCard=()=>`${prevBar()}<section class="card ask"><h3>Siapa bertugas sekarang?</h3><p class="note">Tekan nama anda. Nama ini disimpan pada pesanan dan bayaran yang anda rekod.</p><div class="names" data-nt>${cfg().staff.map(x=>`<button class="btn" data-me="${esc(x)}">${esc(x)}</button>`).join('')}</div></section>`;
 /* an order that was started but not saved */
-const kOpen=()=>!!S.k&&(kLines().length>0||!!String(S.k.name).trim()||!!String(S.k.phone).trim());
+const kOpen=()=>!!S.k&&(kLines().length>0||!!String(S.k.name).trim()||!!String(S.k.phone).trim()||!!String(S.k.note).trim());
 const moreN=(a,n)=>a.length>n?`<p class="note" style="margin:12px 0 0">dan ${a.length-n} lagi.</p>`:'';
 const bagsT=o=>`${Math.max(1,num(o.bags)||1)} beg`;
 function V_mula(){
@@ -1733,7 +1737,7 @@ function kStep(n){
 }
 function V_langkah(){
  if(!S.k)S.k=newK();const c=cfg(),k=S.k,{ls}=kTot(),st=k.st||1,t0=today(),due=kDue(ls),nt=kNotes();
- const head=`<ol class="stp">${['Servis','Pelanggan','Bayaran'].map((n,i)=>`<li class="${i+1===st?'on':i+1<st?'fin':''}" ${i+1===st?'aria-current="step"':''}>${i+1<st?`<button type="button" data-kst="${i+1}"><i>✓</i><span>${n}</span></button>`:`<span class="x"><i>${i+1}</i><span>${n}</span></span>`}</li>`).join('')}</ol>${kOpen()?'<button type="button" class="lnk kx" data-act="kclear">Batal pesanan ini</button>':''}`;
+ const head=`${kOld()}<ol class="stp">${['Servis','Pelanggan','Bayaran'].map((n,i)=>`<li class="${i+1===st?'on':i+1<st?'fin':''}" ${i+1===st?'aria-current="step"':''}>${i+1<st?`<button type="button" data-kst="${i+1}"><i>✓</i><span>${n}</span></button>`:`<span class="x"><i>${i+1}</i><span>${n}</span></span>`}</li>`).join('')}</ol>${kOpen()?'<button type="button" class="lnk kx" data-act="kclear">Batal pesanan ini</button>':''}`;
  const foot=(back,next)=>`<div class="nx"><span class="t"><small>Jumlah</small><b id="k_tot"></b></span>${back?`<button type="button" class="btn" data-kst="${st-1}" aria-label="Kembali"><span class="bk">‹</span><span class="bt2">Kembali</span></button>`:''}${next}</div>`;
  const line=l=>`<div class="cl"><span><b>${esc(l.name)}</b><small>${rm(num(l.price))} / ${esc(l.unit)}</small></span>${l.unit==='kg'?`<button type="button" class="btn" data-kg="${esc(l.id)}" aria-label="Ubah berat">${qty(l.q)} kg</button>`:`<div class="step"><button type="button" data-kq="-1" data-id="${esc(l.id)}" aria-label="Kurang">−</button><input id="kq_${esc(l.id)}" data-kqi="${esc(l.id)}" inputmode="decimal" value="${esc(k.q[l.id])}" aria-label="${esc(l.name)}"><button type="button" data-kq="1" data-id="${esc(l.id)}" aria-label="Tambah">+</button></div>`}<b class="n" id="kl_${esc(l.id)}">${rm(r2(l.q*num(l.price)))}</b><button type="button" class="btn bad rmv" data-kq="-99999" data-id="${esc(l.id)}" aria-label="Buang servis">×</button></div>`;
  if(st===1)return `${head}<h2 class="q">Apa yang pelanggan mahu?</h2><p class="note">Tekan satu atau lebih servis.</p><div class="tiles">${svcSort().map(s=>{const q=num(k.q[s.id]);return `<button type="button" class="tile ${q?'in':''}" data-add="${esc(s.id)}" aria-label="Tambah ${esc(s.name)}"><span class="ci ${SVC(s.unit)}">${ic(SVI(s.unit))}</span><span class="q" id="kt_${esc(s.id)}" ${q?'':'hidden'}>${qty(q)}</span><span class="nm">${esc(s.name)}</span><span class="rw"><span class="pr">${rm(num(s.price))}</span><span class="st">/ ${esc(s.unit)} · ${s.days===0?'hari sama':s.days+' hari'}</span></span></button>`}).join('')}</div>
@@ -1846,15 +1850,15 @@ function render(){
  $('#sidefoot').innerHTML=`${c.pin||!o?`<div class="who"><span>${o?'Mod pemilik':'Mod pekerja'}</span><button data-act="${o?'lock':'unlock'}">${o?'Kunci':'Buka kunci'}</button></div>`:''}${o?`<a href="#tetapan"><span class="dot ${syDot()}" data-sydot></span><span data-sytext>${esc(syText())}</span><b>${rm0(r2(dayIn()[t]||0))}</b><span>kutipan hari ini</span></a>`:`<div><span class="dot ${syDot()}" data-sydot></span><span data-sytext>${esc(syText())}</span></div>`}<div class="lng" data-nt><button data-lang="ms" class="${LANG==='ms'?'on':''}">BM</button><button data-lang="en" class="${LANG==='en'?'on':''}">EN</button></div>`;
  $('#instbtn').hidden=!S.inst||standalone();
  $('#vt').textContent=!o&&STITLE[v]?STITLE[v]:v==='utama'?greet()+(c.owner?', '+c.owner:''):TITLE[v];$('#vs').textContent=!o&&STITLE[v]?SSUB[v]||'':subText();
- $('#vact').innerHTML=!o?'':v==='utama'?`<a class="btn pri" href="#terima">${ic('plus')} Pesanan baru</a>`:v==='stok'&&o&&S.stk.size?`<button class="btn hot" data-new="stock">${ic('plus')} Barang</button>`:v==='pesanan'?`<a class="btn pri" href="#terima">${ic('plus')} Pesanan baru</a>`:'';
+ $('#vact').innerHTML=!o?'':v==='utama'?kBtn():v==='stok'&&o&&S.stk.size?`<button class="btn hot" data-new="stock">${ic('plus')} Barang</button>`:v==='pesanan'?kBtn():'';
  $('#seg').innerHTML=o&&cur&&cur[2].length>1?cur[2].map(k=>`<a href="#${k}" class="${v===k?'on':''}" ${v===k?'aria-current="page"':''}>${SUB[k]}${!o&&LOCKED.includes(k)?ic('kunci'):''}</a>`).join(''):'';
  const cy=new Date().getFullYear();let lo=Math.min(cy-4,S.Y),hi=Math.max(cy,S.Y);for(const e of D().ev){const y=+e.d.slice(0,4);if(y>1999&&y<2200){lo=Math.min(lo,y);hi=Math.max(hi,y)}}const ys=[];for(let y=hi;y>=lo;y--)ys.push(y);
  $('#f_y').innerHTML=ys.map(y=>`<option ${y===S.Y?'selected':''}>${y}</option>`).join('');
  $('#f_m').innerHTML=`<option value="0">Semua bulan</option>`+MONF.map((m,i)=>`<option value="${i+1}" ${S.M===i+1?'selected':''}>${m}</option>`).join('');
  $('#per').hidden=!(['duit','laporan','bil'].includes(v)&&o);$('#rg').innerHTML=RG.map(([k,n])=>`<button data-rg="${k}" class="${rgOn(k)?'on':''}" aria-pressed="${rgOn(k)}">${n}</button>`).join('');$('#per').classList.toggle('fix',!!S.rg);
  const lb=S.meta?.lastBackup,hasData=S.ord.size+S.tx.size>0,age=daysAgo(lb);
- $('#mode').innerHTML=WEB&&(S.mode==='mem'||wbErr)?`<div class="banner">${S.mode==='mem'?'Buka halaman ini di claude.ai semasa log masuk untuk melihat dan menyimpan rekod kedai.':esc(wbErr)}</div>`:S.mode==='mem'?'<div class="banner">Storan peranti tidak tersedia (mungkin mod peribadi atau inkognito). Data tidak akan disimpan.</div>':
-  S.mode==='db'&&!WEB&&hasData&&!S.sy?.on&&(age===null||age>=7)&&v==='utama'?`<div class="banner row">${lb?'Sandaran terakhir '+age+' hari lalu.':'Belum ada sandaran.'} Data hanya ada dalam peranti ini.<button class="btn" data-act="backup">Buat sandaran</button></div>`:'';
+ $('#mode').innerHTML=setNote()+(WEB&&(S.mode==='mem'||wbErr)?`<div class="banner">${S.mode==='mem'?'Buka halaman ini di claude.ai semasa log masuk untuk melihat dan menyimpan rekod kedai.':esc(wbErr)}</div>`:S.mode==='mem'?'<div class="banner">Storan peranti tidak tersedia (mungkin mod peribadi atau inkognito). Data tidak akan disimpan.</div>':
+  S.mode==='db'&&!WEB&&hasData&&!S.sy?.on&&(age===null||age>=7)&&v==='utama'?`<div class="banner row">${lb?'Sandaran terakhir '+age+' hari lalu.':'Belum ada sandaran.'} Data hanya ada dalam peranti ini.<button class="btn" data-act="backup">Buat sandaran</button></div>`:'');
  if(S.mode==='load'){$('#view').innerHTML='<div class="load">Membuka buku dobi…</div>';return}
  const a=document.activeElement,fid=a&&a.id&&$('#view').contains(a)?a.id:null,ss=fid&&'selectionStart' in a?[a.selectionStart,a.selectionEnd]:null;
  const keep={};if(v==='tugas')for(const i of ['tn_t','tn_d','tn_r']){const e=document.getElementById(i);if(e)keep[i]=e.value}
@@ -1865,7 +1869,7 @@ function render(){
  kPaint();drawTrend();if(cb&&$('.cart .body'))$('.cart .body').scrollTop=cb;
  if(fid){const e=document.getElementById(fid);if(e){e.focus({preventScroll:true});if(ss)try{e.setSelectionRange(ss[0],ss[1])}catch(_){}}}
 }
-function go(){const h=location.hash.slice(1),v=VIEWS[h]?h:'utama';if(v!==S.view){S.view=v;S.draft=null;S.defer=false;if(v==='tutup'){delete S.f.cc;delete S.f.cn;delete S.f.dn;delete S.f.re}if(v==='ambil')delete S.f.aq;if(v!=='duit')delete S.f.cat;window.scrollTo(0,0)}render();if(S.fqf&&(v==='operasi'||v==='ambil')){S.fqf=0;$('#view input[type=search]')?.focus()}}
+function go(){const h=location.hash.slice(1),v=VIEWS[h]?h:'utama',un=setDiff().length>0,ask=un&&v!==S.view&&S.view==='tetapan'&&own();if(v!==S.view){S.view=v;if(!un)setDrop();S.defer=false;if(v==='tutup'){delete S.f.cc;delete S.f.cn;delete S.f.dn;delete S.f.re}if(v==='ambil')delete S.f.aq;if(v!=='duit')delete S.f.cat;window.scrollTo(0,0)}render();if(S.fqf&&(v==='operasi'||v==='ambil')){S.fqf=0;$('#view input[type=search]')?.focus()}if(ask&&!S.modal)openModal('belum')}
 /* ---------- toast ---------- */
 let tt;function toast(m,undo,label){(dlg.open?dlg:document.body).append($('#toast'));$('#tmsg').textContent=m;const b=$('#tbtn');b.hidden=!undo;b.textContent=label||'Buat asal';b.onclick=()=>{$('#toast').hidden=true;undo&&undo()};$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,label?60000:undo?10000:4000)}
 
@@ -1873,7 +1877,7 @@ let tt;function toast(m,undo,label){(dlg.open?dlg:document.body).append($('#toas
 const dlg=$('#dlg'),mf=$('#mf');
 dlg.addEventListener('close',()=>document.body.append($('#toast')));
 const msel=(id,v)=>{const a=cfg().acc;if(v&&!a.some(x=>x.id===v))a.push({id:v,name:mname(v)});return `<select id="${id}">${a.map(x=>`<option value="${esc(x.id)}" ${x.id===v?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`};
-const MODALS={wipe:M_wipe,restore:M_restore,qr:M_qr,order:M_order,cust:M_cust,bill:M_bill,stock:M_stock,skmove:M_skmove,pin:M_pin,pinforgot:M_pinforgot,pinset:M_pinset,pincode:M_pincode,done:M_done,day:M_day,pay:M_pay,scan:M_scan,task:M_task,sycode:M_sycode,kg:M_kg,give:M_give,rdy:M_rdy,guide:M_guide};
+const MODALS={wipe:M_wipe,restore:M_restore,qr:M_qr,order:M_order,cust:M_cust,bill:M_bill,stock:M_stock,skmove:M_skmove,pin:M_pin,pinforgot:M_pinforgot,pinset:M_pinset,pincode:M_pincode,done:M_done,day:M_day,pay:M_pay,scan:M_scan,task:M_task,sycode:M_sycode,kg:M_kg,give:M_give,rdy:M_rdy,guide:M_guide,belum:M_belum,beza:M_beza};
 function openModal(kind,arg,vals){
  S.modal={kind,arg:arg||null};
  mf.innerHTML=MODALS[kind]?MODALS[kind](arg):M_money(kind,arg);
@@ -1996,14 +2000,7 @@ async function download(){
  const name=`buku-dobi-${S.rg?(S.rg==='all'?'semua':S.rg==='t'?today():'7-hari-'+today()):S.Y+(S.M?'-'+pad(S.M):'')}.csv`,file=new File(['\ufeff'+csvText()],name,{type:'text/csv'});
  await saveFile(file);
 }
-function setDraft(path,val){const p=path.split('.');let o=S.draft;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=val}
-async function saveSet(){
- const d=S.draft;if(!d)return;const optn=v=>num(v)>0?r2(num(v)):undefined;
- const acc=d.acc.filter(a=>a.id==='tunai'||String(a.name).trim()).map(a=>({id:a.id,name:a.id==='tunai'?'Tunai':String(a.name).trim()}));
- const data={...(S.set||{}),biz:d.biz.trim()||'Dobi Saya',owner:d.owner.trim(),reg:d.reg.trim(),phone:d.phone.trim(),addr:(d.addr||'').trim(),openDate:d.openDate||undefined,target:optn(d.target),capital:optn(d.capital),float:optn(d.float),foot:String(d.foot||'').trim()||undefined,acc,open:Object.fromEntries(d.acc.filter(a=>acc.some(x=>x.id===a.id)).map(a=>[a.id,r2(num(a.open))])),printW:+d.printW===80?80:58,staff:(a=>a.length?a:undefined)([...new Set(String(d.staff||'').split(/[,\n]/).map(x=>x.trim().slice(0,24)).filter(Boolean))].slice(0,20)),sdisc:String(d.sdisc)==='1'||undefined,
-  svc:d.svc.filter(s=>String(s.name).trim()).map(s=>({id:s.id||'s'+uid(),name:String(s.name).trim(),unit:s.unit||'kg',price:r2(num(s.price)),days:sdays(s)}))};
- if(await put('app','settings',data)){S.draft=null;toast('Tetapan disimpan.');render()}
-}
+function setDraft(path,val){if(!S.draft)return;const p=path.split('.');let o=S.draft;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=val;setPaint()}
 
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-act],[data-new],[data-adv],[data-o],[data-c],[data-t],[data-tab],[data-step],[data-st],[data-rmpay],[data-rmsvc],[data-lang],[data-skm],[data-paybill],[data-bl],[data-sk],[data-rmacc],[data-add],[data-kq],[data-pm],[data-bs],[data-sf],[data-tick],[data-tk],[data-day],[data-qf],[data-wd],[data-pay],[data-rg],[data-cat],[data-cash],[data-dsc],[data-pyv],[data-ppm],[data-hh],[data-pt],[data-xc],[data-lamt],[data-me],[data-kst],[data-kg],[data-kd],[data-cu],[data-nch],[data-bag],[data-give],[data-gdone],[data-rdy],[data-unrdy],#trend');if(!el)return;
@@ -2107,7 +2104,7 @@ document.addEventListener('click',async e=>{
  if(a==='addsvc'){S.draft.svc.push({id:'s'+uid(),name:'',unit:'helai',price:0,days:2});render();const i=document.getElementById('sv_n_'+(S.draft.svc.length-1));i&&i.focus();return}
  if(a==='saveset'){saveSet();return}
  if(a==='unlock'){if(!cfg().pin){S.prev=false;render();return}openModal('pin');return}
- if(a==='lock'){S.unlocked=false;S.prev=!cfg().pin;S.k=null;S.view='mula';if(location.hash!=='#mula')history.replaceState(null,'','#mula');window.scrollTo(0,0);closeModal();render();toast('Dikunci. Mod pekerja.');return}
+ if(a==='lock'){S.unlocked=false;S.prev=!cfg().pin;S.view='mula';if(location.hash!=='#mula')history.replaceState(null,'','#mula');window.scrollTo(0,0);closeModal();render();toast(setDiff().length?'Dikunci. Perubahan tetapan belum disimpan.':'Dikunci. Mod pekerja.');return}
  if(a==='pinforgot'){openModal('pinforgot');return}
  if(a==='pinset'){openModal('pinset');return}
  if(a==='pindone'){S.pinCode=null;closeModal();render();return}
@@ -2121,7 +2118,8 @@ document.addEventListener('click',async e=>{
  if(a==='rczoom'){el.classList.toggle('z');return}
  if(a==='pslip'||a==='ptag'){const o=D().orders.find(x=>x.id===(S.modal.arg?.id||S.modal.arg));if(!o)return;const v={...o,bags:num($('#o_bags')?.value)||o.bags||1};doPrint(a==='pslip'?slipHtml(v):tagHtml(v));return}
  if(a==='addacc'){S.draft.acc.push({id:'a'+uid(),name:'',open:0});render();const i=document.getElementById('ac_n_'+(S.draft.acc.length-1));i&&i.focus();return}
- if(a==='resetset'){S.draft=null;render();return}
+ if(a==='resetset'){setUndo();return}
+ if(a==='bzmine'||a==='bzsheet'){el.disabled=true;await bezaEnd(a==='bzmine');el.disabled=false;return}
 });
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tk')){e.preventDefault();openModal('order',e.target.dataset.o)}});
 mf.addEventListener('submit',e=>{e.preventDefault();const k=S.modal?.kind;if(k==='order')saveOrder();else if(k==='cust')saveCust();else if(k==='in'||k==='out'||k==='mv')saveMoney();else if(k==='bill')saveBill();else if(k==='stock')saveStock();else if(k==='skmove')saveSkMove();else if(k==='pin')checkPin();else if(k==='pinforgot')checkRec();else if(k==='pinset')savePin();else if(k==='task')saveTask();else if(k==='pay')savePay(true);else if(k==='kg')saveKg()});
@@ -2142,7 +2140,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.inst=e;sched()})
 addEventListener('appinstalled',()=>{S.inst=null;sched()});
 
 /* ---------- English: translate rendered Malay text (customer-facing text stays Malay) ---------- */
-const EN={"Hantar kepada pemilik":"Send to the owner","Rekod tutup kedai (RM)":"Closing records (RM)","Ini pratonton mod pekerja.":"This is a preview of staff mode.","Kembali ke mod pemilik":"Back to owner mode","Ada pesanan belum disimpan":"Unsaved order","Batal pesanan ini":"Cancel this order","Nombor telefon tidak lengkap. Semak, atau kosongkan.":"The phone number is incomplete. Check it, or leave it blank.","Ingatkan":"Remind","Tekan Buat asal pada mesej di bawah skrin sebelum ia hilang.":"Tap Undo on the message at the bottom before it goes.","Atau tekan Semua pesanan, buka pesanan itu dan betulkan.":"Or tap All orders, open the order and correct it.","Jika tidak pasti, tanya pemilik.":"If unsure, ask the owner.","Belum siap":"Not ready yet","Tunai dikira":"Cash counted","Kemas kini tutup kedai":"Update closing","Mula":"Start","Ambil":"Collect","Basuh":"Wash","Cucian":"Laundry","Apa yang perlu dibuat?":"What do you need to do?","Pelanggan hantar cucian":"Customer drops off laundry","Pelanggan datang ambil":"Customer collects","Basuh dan siapkan":"Wash and get ready","Pilih satu.":"Choose one.","Cari pesanan, padankan nombor pada beg, kemudian serah.":"Find the order, match the number on the bag, then hand it over.","Mula dari atas. Tekan butang bila langkah itu selesai.":"Start from the top. Tap the button when that step is done.","Kira duit dalam laci sebelum balik.":"Count the cash in the drawer before you leave.","Kira duit dalam laci sebelum balik":"Count the drawer before you leave","Ada kotoran":"Stained","Luntur":"Colour runs","Koyak atau rosak":"Torn or damaged","Jangan guna pengering":"Do not tumble dry","Gantung":"Hang","Siapa bertugas sekarang?":"Who is on duty now?","Tekan nama anda. Nama ini disimpan pada pesanan dan bayaran yang anda rekod.":"Tap your name. It is saved on the orders and payments you record.","Bertugas:":"On duty:","Tukar":"Change","Timbang, tulis nama, simpan":"Weigh, write the name, save","Tiada pesanan menunggu":"No orders waiting","Tiada yang perlu siap hari ini":"Nothing due today","Sudah ditutup hari ini":"Already closed today","Tanda bila siap":"Tick when done","Lain-lain":"Other","Beli barang guna duit kedai":"Buy something with shop money","Duit masuk selain pesanan":"Money in, not from an order","Semua pesanan":"All orders","Cara guna":"How to use","Berapa kg?":"How many kg?","Letak cucian atas penimbang, kemudian taip nombor yang keluar.":"Put the laundry on the scale, then type the number shown.","Berat dalam kg":"Weight in kg","Padam satu nombor":"Delete one digit","Simpan berat":"Save weight","Taip berat dahulu.":"Enter the weight first.","Pelanggan lama? Tekan nama:":"Existing customer? Tap the name:","Pilih servis dahulu.":"Choose a service first.","Seterusnya":"Next","Ubah berat":"Change weight","Buang servis":"Remove service","Apa yang pelanggan mahu?":"What does the customer want?","Tekan satu atau lebih servis.":"Tap one or more services.","Dipilih":"Chosen","Siapa pelanggan?":"Who is the customer?","Minta nombor telefon supaya kedai boleh beritahu bila cucian siap.":"Ask for a phone number so the shop can say when the laundry is ready.","Berapa beg?":"How many bags?","Janji siap":"Ready by","Semak pakaian. Ada apa-apa?":"Check the clothes. Anything to note?","Tekan jika ada":"Tap if so","cth. kesan kopi di kolar":"e.g. coffee stain on the collar","Bayar sekarang?":"Pay now?","Berapa pelanggan beri? (RM)":"How much did the customer give? (RM)","Tunggu bayaran masuk sebelum tekan Simpan.":"Wait for the payment to arrive before tapping Save.","Pilih cara bayar":"Choose payment","Pesanan disimpan":"Order saved","Belum dibayar.":"Not paid yet.","Tulis nombor ini pada setiap beg:":"Write this number on every bag:","Beri resit kepada pelanggan.":"Give the customer a receipt.","Betulkan":"Correct it","Selesai":"Done","No. slip, nama atau telefon":"Number on the slip, name or phone","Siap untuk diserah":"Ready to hand over","Beritahu pelanggan tarikh siap. Jika sebenarnya sudah siap, tekan Sudah siap.":"Tell the customer the ready date. If it is in fact ready, tap Ready.","Sudah siap":"Ready","Tiada pesanan yang sepadan. Cuba nama atau nombor telefon.":"No matching order. Try the name or phone number.","Serah kepada":"Hand over to","Cari beg dengan nombor ini:":"Find the bag with this number:","Nota:":"Note:","Sudah dibayar penuh.":"Paid in full.","Beg betul. Terima bayaran":"Bag matches. Take payment","Beg betul. Serah":"Bag matches. Hand over","Berikutnya":"Next","siap hari ini":"due today","tiada tarikh":"no date","Pastikan nombor ini ada pada setiap beg:":"Check that this number is on every bag:","Letak di rak cucian siap.":"Put it on the ready shelf.","Beritahu pelanggan.":"Tell the customer.","Hantar WhatsApp":"Send WhatsApp","Tiada nombor telefon. Tunggu pelanggan datang.":"No phone number. Wait for the customer to come.","Belum siap, batalkan":"Not ready, undo","Kiraan disimpan":"Count saved","Kira sekali lagi. Jika masih berbeza, tulis sebabnya untuk pemilik.":"Count once more. If it still differs, write the reason for the owner.","Nota untuk pemilik":"Note for the owner","Kira semula":"Count again","Simpan nota":"Save note","Nota disimpan.":"Note saved.","Kira semua duit dalam laci":"Count all the cash in the drawer","Taip berapa keping bagi setiap duit. App kira jumlahnya.":"Type how many of each note and coin. The app adds them up.","Jumlah tunai (RM)":"Total cash (RM)","Atau taip jumlah terus":"Or type the total","Simpan kiraan":"Save count","Kira duit dalam laci dahulu.":"Count the cash in the drawer first.","Cetak untuk kaunter":"Print for the counter","Cara guna untuk kaunter":"Counter guide","Ikut pekerja":"By staff member","Diterima oleh":"Taken in by","Disiapkan oleh":"Made ready by","Diserah oleh":"Handed over by","Pekerja":"Staff","Mod pekerja menunjukkan satu langkah pada satu masa, supaya orang baru boleh terus bekerja tanpa latihan.":"Staff mode shows one step at a time, so a new person can start work without training.","Nama pekerja, asingkan dengan koma":"Staff names, separated by commas","cth. Siti, Ali":"e.g. Siti, Ali","Pekerja boleh beri diskaun":"Staff can give discounts","Tidak":"No","Ya":"Yes","Nama disimpan pada pesanan, bayaran dan tutup kedai yang mereka buat. Tekan Simpan tetapan selepas mengubah.":"Names are saved on the orders, payments and closings they record. Tap Save settings after a change.","Lihat mod pekerja":"See staff mode","Tekan Pelanggan hantar cucian.":"Tap Customer drops off laundry.","Pilih servis. Timbang jika ikut kg.":"Choose the service. Weigh it if priced by kg.","Isi telefon dan nama. Semak kotoran atau koyak.":"Enter phone and name. Check for stains or tears.","Pilih cara bayar, kemudian Simpan.":"Choose the payment method, then Save.","Tulis nombor pesanan pada setiap beg.":"Write the order number on every bag.","Cucian sudah siap":"Laundry is ready","Tekan Basuh dan siapkan.":"Tap Wash and get ready.","Tekan Mula cuci bila mula, Tandakan siap bila selesai.":"Tap Start washing when you start, Mark ready when finished.","Letak di rak dan hantar WhatsApp.":"Put it on the shelf and send the WhatsApp.","Tekan Pelanggan datang ambil.":"Tap Customer collects.","Cari nombor pada slip, nama atau telefon.":"Search by slip number, name or phone.","Padankan nombor pada beg.":"Match the number on the bag.","Terima bayaran jika belum bayar, kemudian serah.":"Take payment if unpaid, then hand over.","Tekan Tutup kedai.":"Tap Close shop.","Kira duit dalam laci dan simpan.":"Count the drawer and save.","Jika berbeza, kira semula dan tulis sebab.":"If it differs, count again and write why.","Tersilap?":"Made a mistake?","Tekan Batal pada mesej di bawah skrin sebelum ia hilang.":"Tap Undo on the message at the bottom before it goes.","Atau buka pesanan itu dan betulkan. Jika tidak pasti, tanya pemilik.":"Or open the order and correct it. If unsure, ask the owner.","Hari ini":"Today","Kaunter":"Counter","Stok":"Stock","Tugas":"Tasks","Terima":"Take in","Papan":"Board","Ringkasan":"Summary","Rekod":"Records","Bil":"Bills","Terima cucian":"Take in laundry","Ringkasan duit":"Money summary","Bahagian":"Section","Tugas perlu dibuat":"Tasks to do","Pesanan lewat":"Late orders",
+const EN={"Perubahan belum disimpan":"Changes not saved","Perubahan tetapan belum disimpan.":"Your settings changes are not saved yet.","Buka Tetapan":"Open Settings","Simpan perubahan tetapan?":"Save your settings changes?","Yang anda ubah tetapi belum simpan:":"Changed but not saved yet:","Buang perubahan":"Discard changes","Perubahan dibatalkan.":"Changes discarded.","Nama pemilik":"Owner's name","No. SSM":"SSM no.","Akaun duit":"Money accounts","Modal permulaan":"Start-up capital","Nama pekerja":"Staff names","Sasaran sehari":"Daily target","Duit apungan dalam laci":"Float kept in the drawer","Lebar kertas resit":"Receipt paper width","Diskaun oleh pekerja":"Discounts by staff","Tetapan mana yang betul?":"Which settings are right?","Peranti ini dan Google Sheet tidak sama":"This device and the Google Sheet differ","Peranti ini":"This device","Pilihan anda digunakan pada semua peranti.":"Your choice is used on every device.","Guna peranti ini":"Use this device","Guna Google Sheet":"Use the Google Sheet","Tetapan peranti ini digunakan pada semua peranti.":"This device's settings are now used on every device.","Tetapan Google Sheet digunakan.":"The Google Sheet's settings are used.","Dikunci. Perubahan tetapan belum disimpan.":"Locked. Your settings changes are not saved yet.","Pesanan ini belum disimpan.":"This order is not saved yet.","Mula pesanan baru":"Start a new order","Sambung pesanan":"Continue order",
+"Hantar kepada pemilik":"Send to the owner","Rekod tutup kedai (RM)":"Closing records (RM)","Ini pratonton mod pekerja.":"This is a preview of staff mode.","Kembali ke mod pemilik":"Back to owner mode","Ada pesanan belum disimpan":"Unsaved order","Batal pesanan ini":"Cancel this order","Nombor telefon tidak lengkap. Semak, atau kosongkan.":"The phone number is incomplete. Check it, or leave it blank.","Ingatkan":"Remind","Tekan Buat asal pada mesej di bawah skrin sebelum ia hilang.":"Tap Undo on the message at the bottom before it goes.","Atau tekan Semua pesanan, buka pesanan itu dan betulkan.":"Or tap All orders, open the order and correct it.","Jika tidak pasti, tanya pemilik.":"If unsure, ask the owner.","Belum siap":"Not ready yet","Tunai dikira":"Cash counted","Kemas kini tutup kedai":"Update closing","Mula":"Start","Ambil":"Collect","Basuh":"Wash","Cucian":"Laundry","Apa yang perlu dibuat?":"What do you need to do?","Pelanggan hantar cucian":"Customer drops off laundry","Pelanggan datang ambil":"Customer collects","Basuh dan siapkan":"Wash and get ready","Pilih satu.":"Choose one.","Cari pesanan, padankan nombor pada beg, kemudian serah.":"Find the order, match the number on the bag, then hand it over.","Mula dari atas. Tekan butang bila langkah itu selesai.":"Start from the top. Tap the button when that step is done.","Kira duit dalam laci sebelum balik.":"Count the cash in the drawer before you leave.","Kira duit dalam laci sebelum balik":"Count the drawer before you leave","Ada kotoran":"Stained","Luntur":"Colour runs","Koyak atau rosak":"Torn or damaged","Jangan guna pengering":"Do not tumble dry","Gantung":"Hang","Siapa bertugas sekarang?":"Who is on duty now?","Tekan nama anda. Nama ini disimpan pada pesanan dan bayaran yang anda rekod.":"Tap your name. It is saved on the orders and payments you record.","Bertugas:":"On duty:","Tukar":"Change","Timbang, tulis nama, simpan":"Weigh, write the name, save","Tiada pesanan menunggu":"No orders waiting","Tiada yang perlu siap hari ini":"Nothing due today","Sudah ditutup hari ini":"Already closed today","Tanda bila siap":"Tick when done","Lain-lain":"Other","Beli barang guna duit kedai":"Buy something with shop money","Duit masuk selain pesanan":"Money in, not from an order","Semua pesanan":"All orders","Cara guna":"How to use","Berapa kg?":"How many kg?","Letak cucian atas penimbang, kemudian taip nombor yang keluar.":"Put the laundry on the scale, then type the number shown.","Berat dalam kg":"Weight in kg","Padam satu nombor":"Delete one digit","Simpan berat":"Save weight","Taip berat dahulu.":"Enter the weight first.","Pelanggan lama? Tekan nama:":"Existing customer? Tap the name:","Pilih servis dahulu.":"Choose a service first.","Seterusnya":"Next","Ubah berat":"Change weight","Buang servis":"Remove service","Apa yang pelanggan mahu?":"What does the customer want?","Tekan satu atau lebih servis.":"Tap one or more services.","Dipilih":"Chosen","Siapa pelanggan?":"Who is the customer?","Minta nombor telefon supaya kedai boleh beritahu bila cucian siap.":"Ask for a phone number so the shop can say when the laundry is ready.","Berapa beg?":"How many bags?","Janji siap":"Ready by","Semak pakaian. Ada apa-apa?":"Check the clothes. Anything to note?","Tekan jika ada":"Tap if so","cth. kesan kopi di kolar":"e.g. coffee stain on the collar","Bayar sekarang?":"Pay now?","Berapa pelanggan beri? (RM)":"How much did the customer give? (RM)","Tunggu bayaran masuk sebelum tekan Simpan.":"Wait for the payment to arrive before tapping Save.","Pilih cara bayar":"Choose payment","Pesanan disimpan":"Order saved","Belum dibayar.":"Not paid yet.","Tulis nombor ini pada setiap beg:":"Write this number on every bag:","Beri resit kepada pelanggan.":"Give the customer a receipt.","Betulkan":"Correct it","Selesai":"Done","No. slip, nama atau telefon":"Number on the slip, name or phone","Siap untuk diserah":"Ready to hand over","Beritahu pelanggan tarikh siap. Jika sebenarnya sudah siap, tekan Sudah siap.":"Tell the customer the ready date. If it is in fact ready, tap Ready.","Sudah siap":"Ready","Tiada pesanan yang sepadan. Cuba nama atau nombor telefon.":"No matching order. Try the name or phone number.","Serah kepada":"Hand over to","Cari beg dengan nombor ini:":"Find the bag with this number:","Nota:":"Note:","Sudah dibayar penuh.":"Paid in full.","Beg betul. Terima bayaran":"Bag matches. Take payment","Beg betul. Serah":"Bag matches. Hand over","Berikutnya":"Next","siap hari ini":"due today","tiada tarikh":"no date","Pastikan nombor ini ada pada setiap beg:":"Check that this number is on every bag:","Letak di rak cucian siap.":"Put it on the ready shelf.","Beritahu pelanggan.":"Tell the customer.","Hantar WhatsApp":"Send WhatsApp","Tiada nombor telefon. Tunggu pelanggan datang.":"No phone number. Wait for the customer to come.","Belum siap, batalkan":"Not ready, undo","Kiraan disimpan":"Count saved","Kira sekali lagi. Jika masih berbeza, tulis sebabnya untuk pemilik.":"Count once more. If it still differs, write the reason for the owner.","Nota untuk pemilik":"Note for the owner","Kira semula":"Count again","Simpan nota":"Save note","Nota disimpan.":"Note saved.","Kira semua duit dalam laci":"Count all the cash in the drawer","Taip berapa keping bagi setiap duit. App kira jumlahnya.":"Type how many of each note and coin. The app adds them up.","Jumlah tunai (RM)":"Total cash (RM)","Atau taip jumlah terus":"Or type the total","Simpan kiraan":"Save count","Kira duit dalam laci dahulu.":"Count the cash in the drawer first.","Cetak untuk kaunter":"Print for the counter","Cara guna untuk kaunter":"Counter guide","Ikut pekerja":"By staff member","Diterima oleh":"Taken in by","Disiapkan oleh":"Made ready by","Diserah oleh":"Handed over by","Pekerja":"Staff","Mod pekerja menunjukkan satu langkah pada satu masa, supaya orang baru boleh terus bekerja tanpa latihan.":"Staff mode shows one step at a time, so a new person can start work without training.","Nama pekerja, asingkan dengan koma":"Staff names, separated by commas","cth. Siti, Ali":"e.g. Siti, Ali","Pekerja boleh beri diskaun":"Staff can give discounts","Tidak":"No","Ya":"Yes","Nama disimpan pada pesanan, bayaran dan tutup kedai yang mereka buat. Tekan Simpan tetapan selepas mengubah.":"Names are saved on the orders, payments and closings they record. Tap Save settings after a change.","Lihat mod pekerja":"See staff mode","Tekan Pelanggan hantar cucian.":"Tap Customer drops off laundry.","Pilih servis. Timbang jika ikut kg.":"Choose the service. Weigh it if priced by kg.","Isi telefon dan nama. Semak kotoran atau koyak.":"Enter phone and name. Check for stains or tears.","Pilih cara bayar, kemudian Simpan.":"Choose the payment method, then Save.","Tulis nombor pesanan pada setiap beg.":"Write the order number on every bag.","Cucian sudah siap":"Laundry is ready","Tekan Basuh dan siapkan.":"Tap Wash and get ready.","Tekan Mula cuci bila mula, Tandakan siap bila selesai.":"Tap Start washing when you start, Mark ready when finished.","Letak di rak dan hantar WhatsApp.":"Put it on the shelf and send the WhatsApp.","Tekan Pelanggan datang ambil.":"Tap Customer collects.","Cari nombor pada slip, nama atau telefon.":"Search by slip number, name or phone.","Padankan nombor pada beg.":"Match the number on the bag.","Terima bayaran jika belum bayar, kemudian serah.":"Take payment if unpaid, then hand over.","Tekan Tutup kedai.":"Tap Close shop.","Kira duit dalam laci dan simpan.":"Count the drawer and save.","Jika berbeza, kira semula dan tulis sebab.":"If it differs, count again and write why.","Tersilap?":"Made a mistake?","Tekan Batal pada mesej di bawah skrin sebelum ia hilang.":"Tap Undo on the message at the bottom before it goes.","Atau buka pesanan itu dan betulkan. Jika tidak pasti, tanya pemilik.":"Or open the order and correct it. If unsure, ask the owner.","Hari ini":"Today","Kaunter":"Counter","Stok":"Stock","Tugas":"Tasks","Terima":"Take in","Papan":"Board","Ringkasan":"Summary","Rekod":"Records","Bil":"Bills","Terima cucian":"Take in laundry","Ringkasan duit":"Money summary","Bahagian":"Section","Tugas perlu dibuat":"Tasks to do","Pesanan lewat":"Late orders",
 "Pilih servis, isi nama, simpan.":"Pick services, enter the name, save.","Tekan Guna bila ambil dari stor, Tambah bila beli.":"Tap Use when taking from the store, Add when buying.","Kerja kedai yang berulang dan yang sekali sahaja.":"Repeating and one-off shop jobs.",
 "Buku masih kosong. Mula dengan nama kedai, harga servis dan sasaran di Tetapan, kemudian terima pesanan pertama. Rekod dari peranti lain boleh dibawa masuk melalui Segerak atau Pulihkan sandaran di Tetapan.":"The book is still empty. Start with the shop name, service prices and target in Settings, then take in the first order. Records from another device can be brought in with Sync or Restore backup in Settings.",
 "Kutipan hari ini":"Takings today","kutipan hari ini":"taken today","Tiada kutipan minggu lepas untuk banding":"No takings last week to compare","Capai sasaran untuk mula kiraan":"Hit the target to start a streak","Belum ada sasaran":"No target yet","sasaran":"target","Tetapkan sasaran":"Set a target","Tiada sasaran":"No target","Pesanan baru":"New orders","Purata pesanan":"Average order",
@@ -2176,6 +2175,7 @@ const ENU={beg:['bag','bags'],kg:['kg','kg'],helai:['pc','pcs'],pasang:['pair','
 const enu=(u,n)=>{const x=ENU[u];return x?x[Math.abs(n)===1?0:1]:u},enn=s=>+String(s).replace(/,/g,''),pl=(n,a,b)=>n+' '+(enn(n)===1?a:b);
 const ENC={pesanan:['order','orders'],'rekod duit':['money record','money records'],pelanggan:['customer','customers'],'rekod tutup kedai':['closing record','closing records'],bil:['bill','bills'],'barang stok':['stock item','stock items'],beg:['bag','bags'],hari:['day','days'],kali:['time','times'],barang:['item','items']};
 const ENRX=[
+[/^Diisi (.+), (\d\d:\d\d)$/,(m,a,b)=>'Filled in '+(a==='hari ini'?'today':a)+', '+b],
 [/^siap (\d+) hari lalu$/,(m,n)=>'ready '+pl(n,'day','days')+' ago'],[/^belanja (RM .+)$/,'spent $1'],[/^Lebihan laci (RM .+) belum direkod ke bank$/,'Extra drawer cash $1 not yet recorded to the bank'],
 [/^(\d+) pesanan menunggu diambil$/,(m,n)=>pl(n,'order','orders')+' waiting for pickup'],[/^(\d+) perlu siap hari ini( ·)?$/,'$1 due today$2'],[/^Beri baki wang (RM .+)\.$/,'Give change $1.'],[/^Bayaran (RM \S+) sudah direkod\.$/,'Payment of $1 is recorded.'],[/^Minta (RM .+) masa ambil\.$/,'Ask for $1 at pickup.'],
 [/^Harga (RM .+)$/,'Price $1'],[/^(\S+) kg sangat berat\. Semak titik perpuluhan\.$/,'$1 kg is very heavy. Check the decimal point.'],[/^lewat (\d+) hari$/,(m,n)=>pl(n,'day','days')+' late'],[/^([A-Z]-\d+) sudah siap$/,'$1 is ready'],
@@ -2292,29 +2292,131 @@ function tr(root){
 }
 new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData')tr(m.target);else for(const n of m.addedNodes)tr(n)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* ---------- language ---------- */
-function setLang(l){if(l===LANG)return;try{localStorage.setItem('bd_lang',l)}catch(_){}if(l==='ms'){location.reload();return}LANG='en';setDates();document.documentElement.lang='en';closeModal();S.draft=null;render();tr(document.body)}
+function setLang(l){if(l===LANG)return;try{localStorage.setItem('bd_lang',l)}catch(_){}if(l==='ms'){dKeep(true);location.reload();return}LANG='en';setDates();document.documentElement.lang='en';closeModal();render();tr(document.body)}
 /* ---------- auto-lock after 10 minutes idle ---------- */
-for(const ev of ['pointerdown','keydown'])addEventListener(ev,()=>{S.lastAct=Date.now()},true);
+for(const ev of ['pointerdown','keydown'])addEventListener(ev,()=>{S.lastAct=Date.now();S.used=true},true);
 let CD=today();
-setInterval(()=>{const d=today();if(d!==CD){const m=CD.slice(0,7);if(d.slice(0,7)!==m&&S.Y===+m.slice(0,4)&&(S.M===+m.slice(5)||(!S.M&&d.slice(0,4)!==m.slice(0,4)))){S.Y=+d.slice(0,4);if(S.M)S.M=+d.slice(5,7)}CD=d;if(!typing())render();else S.defer=true}},60000);
+setInterval(()=>{const d=today();if(d!==CD){const m=CD.slice(0,7);if(d.slice(0,7)!==m&&S.Y===+m.slice(0,4)&&(S.M===+m.slice(5)||(!S.M&&d.slice(0,4)!==m.slice(0,4)))){S.Y=+d.slice(0,4);if(S.M)S.M=+d.slice(5,7)}CD=d;if(S.k?.due&&S.k.due<d)S.k.due='';if(!typing())render();else S.defer=true}},60000);
 setInterval(()=>{if(S.unlocked&&cfg().pin&&Date.now()-S.lastAct>600000){S.unlocked=false;if(S.modal&&!['order','in','out','mv','cust','skmove','done','task'].includes(S.modal.kind))closeModal();render();toast('Dikunci semula selepas 10 minit tiada aktiviti.')}},20000);
+/* ---------- half-typed work: kept on this device until it is saved or cleared ---------- */
+const clone=x=>JSON.parse(JSON.stringify(x));
+/* the settings form as it looks for settings c, and the record that form d saves */
+const setForm=c=>clone({biz:c.biz,owner:c.owner,reg:c.reg,phone:c.phone,addr:c.addr,acc:c.acc.map(a=>({...a,open:c.open[a.id]||0})),svc:c.svc.map((x,i)=>({...x,id:x.id||'s'+i})),printW:c.printW,openDate:c.openDate,target:c.target||'',capital:c.capital||'',float:c.float||'',foot:c.foot,staff:c.staff.join(', '),sdisc:c.sdisc?'1':''});
+function setData(d){
+ const optn=v=>num(v)>0?r2(num(v)):undefined,acc=d.acc.filter(a=>a.id==='tunai'||String(a.name).trim()).map(a=>({id:a.id,name:a.id==='tunai'?'Tunai':String(a.name).trim()}));
+ return{biz:d.biz.trim()||'Dobi Saya',owner:d.owner.trim(),reg:d.reg.trim(),phone:d.phone.trim(),addr:(d.addr||'').trim(),openDate:d.openDate||undefined,target:optn(d.target),capital:optn(d.capital),float:optn(d.float),foot:String(d.foot||'').trim()||undefined,acc,open:Object.fromEntries(d.acc.filter(a=>acc.some(x=>x.id===a.id)).map(a=>[a.id,r2(num(a.open))])),printW:+d.printW===80?80:58,staff:(a=>a.length?a:undefined)([...new Set(String(d.staff||'').split(/[,\n]/).map(x=>x.trim().slice(0,24)).filter(Boolean))].slice(0,20)),sdisc:String(d.sdisc)==='1'||undefined,
+  svc:d.svc.filter(s=>String(s.name).trim()).map((s,i)=>({id:s.id||'s'+i,name:String(s.name).trim(),unit:s.unit||'kg',price:r2(num(s.price)),days:sdays(s)}))};
+}
+const SNUM=['target','capital','float','price','days','open','printW'];
+/* b = before, m = typed or saved here, n = saved now. What changed here wins and the rest follows n.
+   When joining a shop (cf given), b is a new app's settings and has(key) says what the shop has saved: what is empty or was
+   never saved there is filled in from here. Where the two differ, the shop's value stays and the difference goes in cf */
+function mergeForm(b,m,n,cf,has){
+ const t=x=>String(x??'').trim(),eq=(f,x,y)=>t(x)===t(y)||(SNUM.includes(f)&&t(x)!==''&&t(y)!==''&&num(x)===num(y));
+ const gap=(p,v)=>p[0]==='sdisc'?!has('biz'):!has(p[2]==='open'?'open':p[0])||t(v)==='';
+ const one=(p,bv,mv,nv)=>{const f=p.at(-1);return eq(f,mv,bv)?nv:!cf||gap(p,nv)?mv:eq(f,mv,nv)?nv:(cf.push({p,m:mv}),nv)};
+ const o={...n},nm=s=>t(s).split(/[,\n]/).map(t).filter(Boolean),[B,M,N]=[b,m,n].map(x=>nm(x.staff));
+ for(const k of Object.keys(n))if(!['acc','svc','staff'].includes(k))o[k]=one([k],b[k],m[k],n[k]);
+ o.staff=eq('',m.staff,b.staff)?n.staff:eq('',n.staff,b.staff)?m.staff:[...N.filter(x=>!B.includes(x)||M.includes(x)),...M.filter(x=>!B.includes(x)&&!N.includes(x))].join(', ');
+ for(const l of ['acc','svc']){
+  const by=(a,x)=>a.find(y=>y.id===x.id),low=x=>t(x.name).toLowerCase(),like=(a,x)=>by(a,x)||(l==='svc'?a.find(y=>low(y)===low(x)):undefined);
+  const item=(x,nx)=>{const bx=by(b[l],x),r={...nx};for(const f of Object.keys(nx))if(f!=='id'&&!(cf&&f==='name'&&low(x)===low(nx)))r[f]=one([l,nx.id,f],bx?.[f],x[f],nx[f]);return r};
+  const chg=x=>{const bx=by(b[l],x);return !bx||Object.keys(x).some(f=>!eq(f,x[f],bx[f]))};
+  o[l]=cf?[...n[l].map(nx=>{const x=like(m[l],nx);return x?item(x,nx):nx}),...m[l].filter(x=>!like(n[l],x)&&chg(x))]
+   :[...m[l].filter(x=>by(n[l],x)||chg(x)).map(x=>{const nx=by(n[l],x);return nx?item(x,nx):x}),...n[l].filter(x=>!by(m[l],x)&&!by(b[l],x))];
+ }
+ return o;
+}
+/* the form shows what is saved now, with whatever was typed on top */
+function setOpen(){const now=setForm(cfg());if(!S.draft||!S.base)S.draft=clone(now);else if(js(now)!==js(S.base))S.draft=mergeForm(S.base,S.draft,now);S.base=now;return S.draft}
+const setDrop=()=>{S.draft=S.base=null};
+const SLAB=[['biz','Nama kedai'],['owner','Nama pemilik'],['reg','No. SSM'],['phone','Telefon kedai'],['addr','Alamat ringkas'],['openDate','Tarikh kedai dibuka'],['target','Sasaran sehari'],['capital','Modal permulaan'],['float','Duit apungan dalam laci'],['foot','Ayat akhir resit'],['printW','Lebar kertas resit'],['acc','Akaun duit'],['open','Baki pembukaan'],['svc','Senarai servis & harga'],['staff','Nama pekerja'],['sdisc','Diskaun oleh pekerja']];
+const setDiff=()=>{if(!S.draft||!S.base)return[];const a=setData(S.draft),b=setData(S.base);return SLAB.filter(([k])=>js(a[k])!==js(b[k])).map(x=>x[1])};
+const setBar=()=>`<div class="svb ${setDiff().length?'on':''}" id="svb"><b>Perubahan belum disimpan</b><button class="btn" data-act="resetset">Batal perubahan</button><button class="btn pri" data-act="saveset" ${S.ro?'disabled':''}>Simpan tetapan</button></div>`;
+const setPaint=()=>$('#svb')?.classList.toggle('on',setDiff().length>0);
+const setNote=()=>S.mode!=='load'&&own()&&S.view!=='tetapan'&&setDiff().length?'<div class="banner row"><span>Perubahan tetapan belum disimpan.</span><a class="btn" href="#tetapan">Buka Tetapan</a></div>':'';
+function setUndo(){const d=S.draft,b=S.base,n=setDiff().length;setDrop();dKeep();if(S.modal)closeModal();render();if(n)toast('Perubahan dibatalkan.',()=>{S.draft=d;S.base=b;dKeep();render()})}
+/* anything typed while the save is being written stays in the form */
+async function saveSet(){
+ if(!S.draft)return;setOpen();
+ if(await put('app','settings',{...(S.set||{}),...setData(S.draft)})){setOpen();if(!setDiff().length)setDrop();dKeep();if(S.modal?.kind==='belum')closeModal();toast('Tetapan disimpan.');render()}
+}
+function M_belum(){
+ return `<h2>Simpan perubahan tetapan?</h2><p style="margin:0">Yang anda ubah tetapi belum simpan:</p><ul class="ulc">${setDiff().map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="acts"><button type="button" class="btn sp" data-act="resetset">Buang perubahan</button><button type="button" class="btn pri" data-act="saveset" autofocus>Simpan tetapan</button></div>`;
+}
+/* joining a shop: the sheet's settings are used, what only this device has is added for every device, and differences are asked about */
+const preJoin=()=>{const x={...(S.set||{})};for(const k of ['_f','id',...OWNSET])delete x[k];return Object.keys(x).length?x:undefined};
+const ownSet=()=>Object.fromEntries(OWNSET.filter(k=>S.set?.[k]!==undefined).map(k=>[k,S.set[k]]));
+async function joinSet(sy){
+ const cf=[],n=setForm(cfg()),a=setData(mergeForm(setForm(cfgOf({})),setForm(cfgOf(sy.mine)),n,cf,k=>S.set?.[k]!==undefined)),z=setData(n),p={};
+ for(const k of Object.keys(a))if(js(a[k])!==js(z[k]))p[k]=a[k];
+ if(Object.keys(p).length&&!await put('app','settings',{...(S.set||{}),...p}))throw new Error('Tidak dapat menyimpan. Cuba sekali lagi.');
+ delete sy.mine;delete sy.cf;if(cf.length)sy.cf=cf;
+}
+const SITM={name:'Nama',unit:'Unit',price:'Harga',days:'Hari siap',open:'Baki pembukaan'};
+function bezaRows(){
+ const c=setForm(cfg()),v=(f,x)=>['target','capital','float','price','open'].includes(f)?rm(num(x)):f==='openDate'?fdate(x):f==='sdisc'?(String(x)==='1'?'Ya':'Tidak'):String(x);
+ return (S.sy?.cf||[]).map(({p:[l,id,f],m})=>{const x=f?c[l].find(y=>y.id===id):c,k=f||l;return !x||String(x[k])===String(m)?null:[f?`<span>${esc(x.name)}</span><small>${SITM[f]}</small>`:`<span>${SLAB.find(y=>y[0]===l)[1]}</span>`,esc(v(k,x[k])),esc(v(k,m)),['biz','owner','reg','phone','addr','foot','name'].includes(k)?'data-nt':'']}).filter(Boolean);
+}
+function M_beza(){
+ return `<h2>Tetapan mana yang betul?<small>Peranti ini dan Google Sheet tidak sama</small></h2>
+ <table class="bz"><thead><tr><th></th><th>Google Sheet</th><th>Peranti ini</th></tr></thead><tbody>${bezaRows().map(([a,b,c,nt])=>`<tr><td>${a}</td><td ${nt}>${b}</td><td ${nt}>${c}</td></tr>`).join('')}</tbody></table>
+ <p class="note" style="margin:0">Pilihan anda digunakan pada semua peranti.</p>
+ <div class="acts"><button type="button" class="btn sp" data-act="bzmine">Guna peranti ini</button><button type="button" class="btn pri" data-act="bzsheet" autofocus>Guna Google Sheet</button></div>`;
+}
+function askBeza(){if(!S.sy?.on||!S.sy.cf||S.modal||S.bz||!own()||typing())return;S.bz=1;if(bezaRows().length)openModal('beza');else bezaEnd()}
+async function bezaEnd(mine){
+ const cf=S.sy?.cf;if(mine&&cf){const d=setForm(cfg());for(const {p:[l,id,f],m} of cf){const x=f?d[l].find(y=>y.id===id):d;if(x)x[f||l]=m}
+  if(!await put('app','settings',{...(S.set||{}),...setData(d)}))return}
+ if(cf){delete S.sy.cf;await saveSy()}if(S.modal?.kind==='beza'){closeModal();toast(mine?'Tetapan peranti ini digunakan pada semua peranti.':'Tetapan Google Sheet digunakan.')}render();
+}
+/* the order being filled in and unsaved settings, in one place, read back when the app opens */
+const DKEY='bd_draf';let dOld='',kOldV='',dTm=0;
+const kSnap=()=>S.k&&kOpen()?js({...S.k,t:0}):'';
+function dKeep(force){
+ if(!S.dOk)return true;
+ const kv=kSnap(),sd=setDiff().length>0;if(kv!==kOldV){kOldV=kv;if(kv)S.k.t=Date.now()}
+ const v=kv||sd?js({k:kv?S.k:null,s:sd?S.draft:null,b:sd?S.base:null}):'';
+ if(v===dOld&&!(force&&v))return true;
+ try{if(v)localStorage.setItem(DKEY,v);else localStorage.removeItem(DKEY);dOld=v;return true}catch(_){return !v}
+}
+function dLoad(){
+ let d=null;S.dOk=true;try{dOld=localStorage.getItem(DKEY)||'';d=dOld?JSON.parse(dOld):null}catch(_){}
+ if(!d||typeof d!=='object')return;
+ if(!(S.k&&kOpen())&&d.k&&d.k.q&&typeof d.k.q==='object'&&!S.ord.has('o'+d.k.id)){S.k={...newK(),...d.k};if(S.k.due&&S.k.due<today())S.k.due='';S.kr=kOldV=kSnap()}
+ if(!S.draft&&[d.s,d.b].every(x=>x&&Array.isArray(x.svc)&&Array.isArray(x.acc)&&typeof x.staff==='string'&&typeof x.biz==='string')){S.draft=d.s;S.base=d.b}
+}
+/* the same half-typed order was saved in another window, and nothing was changed here */
+function dSame(){if(S.kr&&S.k&&S.ord.has('o'+S.k.id)&&kSnap()===S.kr){S.k=newK();S.kr=''}}
+for(const ev of ['input','change','click','submit','keyup'])document.addEventListener(ev,()=>{clearTimeout(dTm);dTm=setTimeout(dKeep,250)});
+addEventListener('pagehide',()=>dKeep(true));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')dKeep(true)});
+/* an order left for 15 minutes or more says so, in case the next customer is already at the counter */
+function kOld(){const t=S.k?.t;if(!t||!kOpen()||Date.now()-t<9e5)return'';const x=new Date(t),d=ymd(x);return `<div class="banner row"><span><b>Pesanan ini belum disimpan.</b> <span>Diisi ${d===today()?'hari ini':fdate(d)}, ${pad(x.getHours())}:${pad(x.getMinutes())}</span></span><button type="button" class="btn" data-act="kclear">Mula pesanan baru</button></div>`}
+const kBtn=()=>`<a class="btn pri" href="#terima">${ic('plus')} ${kOpen()?'Sambung pesanan':'Pesanan baru'}</a>`;
+/* true while a new version has to wait: a dialog is open, something typed would be lost, a save is running, or someone is at
+   the screen in a field or past the PIN. away = the app is being put away or has just been opened again */
+const held=away=>!!S.modal||kBusy||syncing||(!away&&(typing()||(S.unlocked&&!!cfg().pin)))||(S.view==='tutup'&&(S.f.cc!==undefined||S.f.cn!==undefined||!!S.f.dn))||!!$('#tn_t')?.value||(S.view==='tetapan'&&!!S.f.sy)||!dKeep(true);
 /* ---------- boot ---------- */
 async function start(h){
  if(h&&h.k){S.k=h.k;S.f=h.f||{};S.rg=h.rg||'';if(h.Y){S.Y=h.Y;S.M=h.M}if(h.bs)S.bs=h.bs}
+ if(h&&h.s&&h.b){S.draft=h.s;S.base=h.b}
  document.documentElement.lang=LANG;tr(document.body);
  S.view=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'utama';render();
- S.home=true;if(WEB){window.claude.hot?.snapshot?.(()=>({k:S.k,f:S.f,rg:S.rg,Y:S.Y,M:S.M,bs:S.bs}));webOpen().catch(()=>{S.mode='mem';S.ready=true;bump()});return}
+ S.home=true;if(WEB){window.claude.hot?.snapshot?.(()=>({k:S.k,f:S.f,rg:S.rg,Y:S.Y,M:S.M,bs:S.bs,s:S.draft,b:S.base}));webOpen().catch(()=>{S.mode='mem';S.ready=true;bump()});return}
  try{if(!self.indexedDB)throw 0;idb=await idbOpen();S.mode='db';await loadAll();syncSoon(600)}
  catch(_){idb=null;S.mode='mem';S.ready=true;bump()}
  try{if(navigator.storage?.persist){S.persist=await navigator.storage.persisted()||await navigator.storage.persist()}
   const e=await navigator.storage?.estimate?.();if(e&&e.usage)S.usage=(e.usage/1048576).toFixed(1)+' MB';sched()}catch(_){}
  if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloading){reloading=true;location.reload()}});
+  let nw=null,due=false,first=!navigator.serviceWorker.controller;const idle=ms=>Date.now()-S.lastAct>ms,seen=()=>document.visibilityState==='visible';
+  const swap=away=>{if(!(nw||due)||held(away))return;if(nw){const w=nw;nw=null;w.postMessage('skip!');return}if(seen()){due=false;location.reload()}};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(first){first=false;return}due=true;if(idle(3000)||!S.used)swap()});
+  setInterval(()=>{if(idle(60000))swap()},15000);
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
-   const offer=w=>{if(!S.modal)w.postMessage('skip');else toast('Versi baru Buku Dobi sedia.',()=>w.postMessage('skip'),'Muat semula')};
-   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
-   if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
-   reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+   document.addEventListener('visibilitychange',()=>{if(seen())reg.update().catch(()=>{});swap(true)});
+   if(reg.waiting&&navigator.serviceWorker.controller){nw=reg.waiting;swap()}
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){nw=w;if(idle(3000)||!S.used)swap()}})});
   }).catch(()=>{});
  }
 }
