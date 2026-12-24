@@ -1,7 +1,7 @@
 // Buku Dobi service worker: keeps the app on the device so it opens offline.
 // Change VERSION (and APP_VER in index.html) whenever any file below changes, so installed copies update.
 // cache: 'reload' skips the browser's HTTP cache, so a new version never stores an old file.
-const VERSION = 'buku-dobi-2026-12-24d';
+const VERSION = 'buku-dobi-2026-12-25a';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './fonts/plus-jakarta-sans-latin.woff2',

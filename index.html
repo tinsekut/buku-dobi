@@ -439,6 +439,13 @@ body:has(.nx) .toast,body:has(.svb.on) .toast{bottom:104px}.bk{display:none}
  .pbig{display:block;font-size:22pt;line-height:1.1}.pn{font-size:12pt;font-weight:800}.pbag{margin-top:2mm;font-weight:800}
 }
 @page{margin:2mm}
+/* where to delete: two large choices */
+.wh{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}.wh legend{padding:0 0 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.wh label{grid-template-columns:24px minmax(0,1fr);gap:2px 12px;align-items:start;padding:12px 14px;border:2px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer}
+.wh label:has(:checked){border-color:var(--blue)}.wh b{display:block;font-size:16px;line-height:24px}.wh small{display:block;font-size:14px;font-weight:500;line-height:1.45;color:var(--mute)}
+.wh input{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;margin:0;padding:0;border:2px solid var(--mute);border-radius:50%;background:transparent;cursor:pointer}.wh input:checked{border:7px solid var(--blue)}
+/* a field that gets the focus is not left behind the buttons at the bottom of a dialog */
+dialog{scroll-padding-bottom:104px}
 </style>
 </head>
 <body>
@@ -572,7 +579,7 @@ function receipt(o){
 }
 
 /* ---------- storage: IndexedDB on this device ---------- */
-const APP_VER='2026-12-24d';
+const APP_VER='2026-12-25a';
 const STORES=['orders','tx','cust','closings','arc','app','blobs','stock','bills','tasks','sync','outbox','tomb'];
 let idb=null;const bc='BroadcastChannel' in self?new BroadcastChannel('buku-dobi'):null;
 function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('buku-dobi',3);r.onupgradeneeded=()=>{for(const n of STORES)if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n)};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();location.reload()};res(d)};r.onerror=()=>rej(r.error);r.onblocked=()=>{const v=$('#view');if(v)v.innerHTML='<div class="load">Tutup tetingkap atau tab Buku Dobi yang lain supaya storan boleh dikemas kini.</div>'}})}
@@ -752,17 +759,30 @@ async function applyRows(rows,next,seen){
   if(o){w.set(p,o);n++}
  }
  const st=new Set(['sync']);for(const p of w.keys())st.add(p.split('/')[0]);if(tb.size)st.add('tomb');
- S.sy.row=next;
+ S.sy.row=next;S.sy.sig=rowSig(rows.at(-1));
  const saved=itx([...st],x=>{x.objectStore('sync').put(S.sy,'state');for(const [p,t] of tb)x.objectStore('tomb').put(t,p);
   for(const [p,o] of w){const i=p.indexOf('/'),s=x.objectStore(p.slice(0,i)),id=p.slice(i+1);if(o){const c={...o};delete c.id;s.put(c,id)}else s.delete(id)}});
  // memory follows at once, so a local save made while this is being written starts from the merged record
  for(const [p,t] of tb)S.tomb.set(p,t);
  for(const [p,o] of w){const i=p.indexOf('/');mem(p.slice(0,i),p.slice(i+1),o)}
+ // the record someone has open here was deleted on another device: close it, so it is not saved back by accident
+ const md=S.modal,mc=md&&MCOL[md.kind];if(mc&&w.get(mc+'/'+(md.arg?.id||md.arg))===null){closeModal();S.gone=true}
  try{await saved}catch(e){await loadAll(true).catch(()=>{});throw new Error('Tidak dapat menyimpan. Cuba sekali lagi.')}
  if(n){bc?.postMessage(1);bump(true)}
  return n;
 }
-async function pullAll(seen){let n=0;for(;;){const rows=(await api(S.sy,{op:'pull',from:S.sy.row})).rows||[];if(!rows.length)return n;n+=await applyRows(rows,S.sy.row+rows.length,seen);if(rows.length<500)return n}}
+/* the last line read is asked for again each time: if it is not there any more, lines were removed from the sheet by hand (-1).
+   A device coming from a version that did not remember it reads the sheet once more from the top */
+const MCOL={order:'orders',pay:'orders',give:'orders',rdy:'orders',done:'orders',cust:'cust',bill:'bills',stock:'stock',skmove:'stock',task:'tasks',in:'tx',out:'tx',mv:'tx'};
+const rowSig=r=>(r||[]).slice(0,3).join('|');
+async function pullAll(seen){
+ let n=0;for(;;){
+  const k=!seen&&S.sy.row>2?1:0,a=(await api(S.sy,{op:'pull',from:S.sy.row-k})).rows||[];
+  if(k){const g=a.length?rowSig(a[0]):'';if(!g||S.sy.sig!==g)return -1}
+  if(a.length===k)return n;
+  n+=await applyRows(a.slice(k),S.sy.row+a.length-k,seen);if(a.length<500)return n;
+ }
+}
 const rowOf=(t,p,op,j)=>[t.toString(36),S.sy.dev,'dobi/'+p,op,JSON.stringify(j)];
 async function pushRows(rows){rows=rows.filter(r=>r[4].length<49000);for(let i=0;i<rows.length;i+=150)await api(S.sy,{op:'push',rows:rows.slice(i,i+150)})}
 /* first contact: read everything in the sheet, take a free order letter, then add what the sheet does not have */
@@ -772,7 +792,7 @@ async function firstSync(){
   await loadAll(true);
  }
  const seen=new Map(),sy=S.sy;sy.row=2;sy.devs={};const n=await pullAll(seen);
- if(sy.dv===undefined){const used=new Set(Object.values(sy.devs).map(d=>d.dv));sy.dv=used.size?[...'ABCEFGHJKLMNPQRSTUVWXYZ'].find(x=>!used.has(x))||'Z':''}
+ if(sy.dv===undefined){const used=new Set(Object.values(sy.devs).map(d=>d.dv)),L=[...'ABCEFGHJKLMNPQRSTUVWXYZ'],ord=new Set([...S.ord.values()].map(o=>o.dv));sy.dv=used.size?L.find(x=>!used.has(x))||L.find(x=>!ord.has(x))||'Z':''}
  sy.devs[sy.dev]={n:sy.name,dv:sy.dv};
  const rows=[rowOf(Date.now(),'dev/'+sy.dev,'set',{n:sy.name,dv:sy.dv})];
  const add=(p,r,col)=>{const t=Math.max(1,maxF(r));if(seen.has(p)&&seen.get(p)>=t)return;const d={...r};delete d._f;delete d.id;delete d.sample;if(col==='app')for(const k of OWNSET)delete d[k];rows.push(rowOf(t,p,'set',{d,f:r._f||{}}))};
@@ -784,17 +804,27 @@ async function firstSync(){
 async function syncNow(man){
  if(!S.sy?.on||!idb||syncing)return;
  if(navigator.onLine===false){syncErr='Tiada internet. Perubahan akan disegerakkan bila talian ada semula.';paintSync();return}
- syncing=true;syncErr='';paintSync();let got=0,ran=true;
+ syncing=true;syncErr='';paintSync();let got=0,ran=true;S.gone=false;const any=()=>SYCOL.some(c=>mapOf(c).size),had=any();
  const run=async()=>{
   const st=new Map(await idbAll('sync')).get('state');S.sy=st||null;if(!st?.on)return;st.devs=st.devs||{};
   if(!st.seeded)got+=await firstSync();
-  for(;;){const ob=(await idbAll('outbox')).slice(0,150);if(!ob.length)break;await pushRows(ob.map(([,o])=>rowOf(o.t,o.p,o.op,o.j)));await itx(['outbox'],t=>{for(const [k] of ob)t.objectStore('outbox').delete(k)})}
-  S.out=(await idbAll('outbox')).length;got+=await pullAll();S.sy.at=Date.now();await saveSy();
+  for(;;){const ob=(await idbAll('outbox')).slice(0,150);if(!ob.length)break;await pushRows(ob.map(([,o])=>rowOf(o.t,o.p,o.op,o.j)));await itx(['outbox'],t=>{for(const [k] of ob)t.objectStore('outbox').delete(k)});S.out=Math.max(0,S.out-ob.length);paintSync()}
+  S.out=(await idbAll('outbox')).length;let g=await pullAll();
+  if(g<0){S.sy.seeded=false;await saveSy();g=await firstSync()} // read the sheet again from the top and put back what it lost
+  got+=g;S.sy.at=Date.now();await saveSy();
  };
  try{if(navigator.locks)await navigator.locks.request('bd-sync',{ifAvailable:true},async l=>{if(l)await run();else ran=false});else await run();
-  if(ran&&got)toast(`${got} perubahan diterima dari peranti lain.`);else if(ran&&man)toast('Semua peranti sudah selaras.')}
+  if(ran&&got)toast(had&&!any()?'Semua rekod sudah dipadam dari peranti lain.':S.gone?'Rekod yang anda buka sudah dipadam dari peranti lain.':`${got} perubahan diterima dari peranti lain.`);else if(ran&&man)toast('Semua peranti sudah selaras.')}
  catch(e){syncErr=e?.message||'Segerak gagal.'}
  finally{syncing=false;paintSync();askBeza()}
+}
+/* runs a sync and says whether this device and the sheet now agree; waits if one is under way, here or in another window */
+async function syncWait(){
+ for(let i=0;i<60;i++){
+  if(!syncing){const t=Date.now();await syncNow();if(syncErr||!S.sy?.on)return false;if((S.sy.at||0)>=t)return true}
+  await new Promise(r=>setTimeout(r,500));
+ }
+ return false;
 }
 function syncSoon(ms){clearTimeout(syTimer);if(S.sy?.on)syTimer=setTimeout(()=>syncNow(),ms||1500)}
 setInterval(()=>{if(S.sy?.on&&document.visibilityState==='visible')syncNow()},60000);
@@ -810,8 +840,9 @@ async function syncConnect(text){
 }
 async function syncOff(){S.sy={...S.sy,on:false,seeded:false};await itx(['sync','outbox'],t=>{t.objectStore('sync').put(S.sy,'state');t.objectStore('outbox').clear()});S.out=0;syncErr='';bc?.postMessage(1);sched();toast('Segerak dimatikan pada peranti ini. Google Sheet anda kekal.')}
 const agoT=t=>{if(!t)return'belum lagi';const m=Math.round((Date.now()-t)/60000);return m<1?'sebentar tadi':m<60?m+' minit lalu':m<1440?Math.round(m/60)+' jam lalu':fdate(ymd(new Date(t)))};
-const syDot=()=>WEB?(!cdb?'w':wbErr?'e':''):!S.sy?.on?'':syncErr?'e':syncing||S.out?'w':'';
-const syText=()=>WEB?(!cdb?'Belum bersambung':wbErr?'Sambungan bermasalah':'Disimpan dalam talian'):!idb?'Tidak disimpan':!S.sy?.on?'Disimpan dalam peranti ini':syncErr?'Segerak bermasalah':syncing?'Sedang segerak…':'Segerak '+agoT(S.sy.at);
+const syLost=()=>!WEB&&!!idb&&!S.sy?.on&&!!(S.meta?.synced||S.meta?.was);
+const syDot=()=>WEB?(!cdb?'w':wbErr?'e':''):!S.sy?.on?(syLost()?'w':''):syncErr?'e':syncing||S.out?'w':'';
+const syText=()=>WEB?(!cdb?'Belum bersambung':wbErr?'Sambungan bermasalah':'Disimpan dalam talian'):!idb?'Tidak disimpan':!S.sy?.on?(syLost()?'Tidak disambung':'Disimpan dalam peranti ini'):syncErr?'Segerak bermasalah':syncing?'Sedang segerak…':'Segerak '+agoT(S.sy.at);
 function paintSync(){for(const e of document.querySelectorAll('[data-sydot]'))e.className='dot '+syDot();for(const e of document.querySelectorAll('[data-sytext]'))e.textContent=syText();const b=$('#syBody');if(b&&!(b.contains(document.activeElement)&&typing()))b.innerHTML=syncHtml()}
 const SCRIPT=`// Buku Dobi: tampal dalam Extensions > Apps Script pada Google Sheet "Buku Dobi sync".
 function doGet() { return out({ok: true}); }
@@ -857,8 +888,9 @@ function syncHtml(){
   <div class="row"><button class="btn pri" data-act="synow">${ic('sync')} Segerak sekarang</button><button class="btn" data-act="sycode">${ic('salin')} Tunjuk kod sambungan</button><button class="btn bad" data-act="syoff">Matikan segerak</button></div>
   <p class="note" style="margin:12px 0 0">Untuk sambung telefon atau komputer lain: tekan Tunjuk kod sambungan, hantar kod itu kepada diri sendiri, dan tampal di Tetapan peranti itu. Sesiapa yang ada kod ini boleh membaca rekod kedai, jadi jangan kongsi.</p>
   ${ds.length?`<p class="note" style="margin:8px 0 0">Nombor pesanan ikut peranti: ${ds.map(d=>`<span data-nt>${esc(d.n)}</span> <b>${esc(d.dv||'D')}-0001</b>`).join(', ')}. Dengan ini dua peranti tidak akan memberi nombor yang sama.</p>`:''}
-  <p class="note" style="margin:8px 0 0">Gambar resit, QR DuitNow, PIN dan lebar kertas kekal pada setiap peranti.</p>`}
- return `${er}<p style="margin:0 0 12px">Guna Buku Dobi di telefon dan komputer dengan rekod yang sama. Rekod dihantar melalui Google Sheet dalam Google Drive anda sendiri. Tanpa internet, app terus berfungsi dan menyegerak kemudian.</p>
+  <p class="note" style="margin:8px 0 0">Gambar resit, QR DuitNow, PIN dan lebar kertas kekal pada setiap peranti.</p>
+  <p class="note" style="margin:8px 0 0">Google Sheet menyimpan semua perubahan sebagai sejarah. Jangan padam baris di situ; untuk kosongkan rekod, guna Padam semua rekod di bawah.</p>`}
+ return `${er}${syLost()?'<div class="banner" style="margin:0 0 12px"><b>Peranti ini tidak disambung.</b> <span>Untuk sambung semula: di peranti lain yang masih bersambung, buka Tetapan dan tekan Tunjuk kod sambungan. Kemudian tampal kod itu di bawah.</span></div>':''}<p style="margin:0 0 12px">Guna Buku Dobi di telefon dan komputer dengan rekod yang sama. Rekod dihantar melalui Google Sheet dalam Google Drive anda sendiri. Tanpa internet, app terus berfungsi dan menyegerak kemudian.</p>
  <div class="form"><label>Alamat skrip, atau kod sambungan dari peranti pertama<input id="syUrl" data-b="sy" value="${esc(S.f.sy||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label><div class="row"><button class="btn pri" data-act="syon">${ic('sync')} Sambung</button></div></div>
  <details class="sy" style="margin-top:14px"><summary>Cara sediakan kali pertama (sekali sahaja, 5 minit di komputer)</summary>
  <ol class="steps"><li>Buka <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> dan namakan helaian itu Buku Dobi sync.</li>
@@ -1430,9 +1462,9 @@ function V_tetapan(){
  </div>
  <section class="card" style="margin-top:16px"><h3>Pasang di peranti ini</h3>${installHtml()}</section>
  <section class="card danger" style="margin-top:16px"><h3>Padam data</h3>
-  <p style="margin:0 0 10px">Untuk mula buku baru atau sebelum menyerahkan peranti kepada orang lain. Data yang dipadam tidak boleh dikembalikan kecuali daripada fail sandaran.${S.sy?.on?' Segerak pada peranti ini akan dimatikan; peranti lain dan Google Sheet tidak berubah.':''}</p>
+  <p style="margin:0 0 10px">Untuk mula buku baru atau sebelum menyerahkan peranti kepada orang lain. Data yang dipadam tidak boleh dikembalikan kecuali daripada fail sandaran.</p>
   <div class="row"><button class="btn bad" data-act="wipe" data-k="rec" ${can()?'':'disabled'}>Padam semua rekod</button><button class="btn bad" data-act="wipe" data-k="all" ${can()?'':'disabled'}>Set semula penuh</button></div>
-  <p class="note" style="margin:10px 0 0"><b>Padam semua rekod:</b> pesanan, duit masuk dan keluar, gambar resit, pelanggan, bil, stok, tugas dan rekod tutup kedai. Tetapan kedai, harga servis, PIN dan QR kekal. <b>Set semula penuh:</b> semua termasuk tetapan, harga dan QR. Untuk padam satu pesanan atau rekod sahaja, buka rekod itu dan tekan Padam.</p>
+  <p class="note" style="margin:10px 0 0"><b>Padam semua rekod:</b> pesanan, duit masuk dan keluar, gambar resit, pelanggan, bil, stok, tugas dan rekod tutup kedai. Tetapan kedai, harga servis, PIN dan QR kekal.${shared()?' Anda pilih semua peranti atau peranti ini sahaja.':''} <b>Set semula penuh:</b> semua termasuk tetapan, harga dan QR${shared()?', pada peranti ini sahaja':''}. Untuk padam satu pesanan atau rekod sahaja, buka rekod itu dan tekan Padam.</p>
  </section>
  <p class="note" style="margin:14px 0 0;text-align:center">Versi app: ${APP_VER}</p>`;
 }
@@ -1492,43 +1524,98 @@ async function readBackup(file){
  S.restore=d;openModal('restore');
 }
 function M_restore(){
- const d=S.restore,n=S.ord.size+S.tx.size+S.cust.size;
- return `<h2>Pulihkan sandaran?<small>Sandaran ${d.at?esc(fdate(d.at))+' '+esc(d.at.slice(11,16)):'tanpa tarikh'}</small></h2>
+ const d=S.restore,n=S.ord.size+S.tx.size+S.cust.size,h=`<h2>Pulihkan sandaran?<small>Sandaran ${d.at?esc(fdate(d.at))+' '+esc(d.at.slice(11,16)):'tanpa tarikh'}</small></h2>`;
+ if(shared()){const x=backList(d),l=recList(k=>x[k].length);return `${h}
+ ${l?`<p style="margin:0">Akan kembali pada semua peranti: <b>${l}</b>.</p><p class="note" style="margin:0">Rekod yang masih ada tidak berubah. Segerak tidak terputus.</p>`:'<p style="margin:0">Semua rekod dalam sandaran ini masih ada. Tiada yang perlu dipulihkan.</p>'}
+ <div class="acts"><button type="button" class="btn" data-act="close">${l?'Batal':'Tutup'}</button>${l?'<button type="button" class="btn pri" data-act="dorestore">Pulihkan</button>':''}</div>`}
+ return `${h}
  <p style="margin:0">Sandaran ini ada ${d.orders.length} pesanan, ${d.tx.length} rekod duit, ${d.cust.length} pelanggan, ${d.closings.length} rekod tutup kedai, ${d.bills.length} bil dan ${d.stock.length} barang stok.</p>
- ${n?`<p class="bad" style="margin:0;font-weight:700">Semua data sekarang dalam peranti ini (${S.ord.size} pesanan, ${S.tx.size} rekod duit) akan diganti. Buat sandaran dulu jika perlu.</p>`:''}${S.sy?.on?'<p class="note" style="margin:0">Segerak pada peranti ini akan dimatikan. Sambung semula di Tetapan selepas pulih; rekod yang lebih baru daripada peranti lain akan digabungkan.</p>':''}
+ ${n?`<p class="bad" style="margin:0;font-weight:700">Semua data sekarang dalam peranti ini (${S.ord.size} pesanan, ${S.tx.size} rekod duit) akan diganti. Buat sandaran dulu jika perlu.</p>`:''}
  <div class="acts"><button type="button" class="btn" data-act="close">Batal</button><button type="button" class="btn red" data-act="dorestore">Ganti dan pulihkan</button></div>`;
 }
+/* true on a device that shares the shop's book with others */
+const shared=()=>!WEB&&!!S.sy?.on;
+const RECN=[['orders','pesanan'],['tx','rekod duit'],['cust','pelanggan'],['closings','rekod tutup kedai'],['bills','bil'],['stock','barang stok'],['tasks','tugas']];
+const recList=f=>RECN.map(([k,w])=>[f(k),w]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
+/* what a backup has and the shared book no longer has; old archives are opened into ordinary records */
+function backList(d){
+ const x={};for(const c of SYCOL)x[c]=[...(d[c]||[])];
+ for(const a of d.arc||[]){x.orders.push(...(a.orders||[]));x.tx.push(...(a.tx||[]))}
+ for(const c of SYCOL){const s=new Set();x[c]=x[c].filter(r=>r&&typeof r.id==='string'&&r.id&&!r.sample&&!mapOf(c).has(r.id)&&!s.has(r.id)&&s.add(r.id))}
+ return x;
+}
+const toBlob=s=>{try{const [h,b64]=s.split(',');const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:h.slice(5).split(';')[0]})}catch(_){return null}};
+/* on a shared book a backup brings back what was deleted, on every device, and leaves the rest alone. The records count as
+   made now, so the earlier deletion does not take them away again */
+async function restoreShop(){
+ const m=S.modal,d=S.restore,b=mf.querySelector('[data-act=dorestore]');if(b)b.textContent='Menyegerak dahulu…';
+ const up=await syncWait();if(S.modal!==m)return;
+ if(!up){if(b){b.disabled=false;b.textContent='Pulihkan'}toast('Google Sheet tidak dapat dihubungi. Tiada apa yang dipulihkan. Cuba lagi bila ada internet.');return}
+ const x=backList(d),t0=Date.now(),add=[];let i=0;
+ for(const c of SYCOL)for(const r of x[c]){const {id,arc,_f,...v}=normRec(c,r),t=Math.max(t0+i++,(S.tomb.get(c+'/'+id)||0)+1);add.push([c,id,t,v])}
+ const im=add.filter(a=>a[0]==='tx'&&d.imgs?.['rc:'+a[1]]).map(a=>['rc:'+a[1],toBlob(d.imgs['rc:'+a[1]])]).filter(a=>a[1]),qr=d.qr&&!S.qrUrl?toBlob(d.qr):null;
+ try{await itx([...SYCOL,'outbox','blobs'],s=>{
+  for(const [c,id,t,v] of add){const f={'*':t};s.objectStore(c).put({...v,_f:f},id);s.objectStore('outbox').put({t,p:c+'/'+id,op:'set',j:{d:v,f}},okey(t))}
+  for(const [k,v] of im)s.objectStore('blobs').put(v,k);if(qr)s.objectStore('blobs').put(qr,'qr');
+ })}catch(e){fail(e);if(b){b.disabled=false;b.textContent='Pulihkan'}return}
+ S.restore=null;closeModal();await loadAll();bc?.postMessage(1);location.hash='utama';
+ toast(await syncWait()?'Sandaran dipulihkan pada semua peranti.':'Sandaran dipulihkan di sini. Peranti lain menyusul bila talian ada semula.');
+}
 async function restoreAll(){
- const d=S.restore;if(!d||!can())return;
- const toBlob=s=>{try{const [h,b64]=s.split(',');const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:h.slice(5).split(';')[0]})}catch(_){return null}};
+ const d=S.restore;if(!d||!can())return;if(shared())return restoreShop();
  const qr=d.qr?toBlob(d.qr):null,imgs=Object.entries(d.imgs||{}).map(([k,v])=>[k,toBlob(v)]).filter(x=>x[1]);
  const sets={orders:d.orders,tx:d.tx,cust:d.cust,closings:d.closings,arc:d.arc,stock:d.stock,bills:d.bills,tasks:d.tasks||[]};
  if(WEB){try{await webClear(false);const a=[];for(const [c,x] of Object.entries(sets))for(const y of x){const {id,arc,img,...r}=y;a.push([c,id,r])}await wall(a,x=>wset(...x));if(d.settings)await wset('app','settings',{...d.settings,qr:S.set?.qr});await wset('app','meta',{lastBackup:d.at||stamp(),restoredAt:stamp()})}catch(e){fail(e);return}S.restore=null;setDrop();dKeep();closeModal();toast('Sandaran dipulihkan.');location.hash='utama';return}
+ const was=syLost();
  try{await itx(STORES,t=>{
   for(const [st,arr] of Object.entries(sets)){const o=t.objectStore(st);o.clear();for(const x of arr){const c={...x};delete c.id;delete c.arc;o.put(c,x.id)}}
-  const a=t.objectStore('app');for(const n of ['sync','outbox','tomb'])t.objectStore(n).clear();a.clear();if(d.settings)a.put(d.settings,'settings');a.put({lastBackup:d.at||stamp(),restoredAt:stamp()},'meta');
+  const a=t.objectStore('app');for(const n of ['sync','outbox','tomb'])t.objectStore(n).clear();a.clear();if(d.settings)a.put(d.settings,'settings');a.put({lastBackup:d.at||stamp(),restoredAt:stamp(),...(was?{was:true}:{})},'meta');
   const b=t.objectStore('blobs');b.clear();if(qr)b.put(qr,'qr');for(const [k,v] of imgs)b.put(v,k);
  })}catch(e){fail(e);return}
  S.restore=null;setDrop();dKeep();closeModal();await loadAll();bc?.postMessage(1);toast('Sandaran dipulihkan.');location.hash='utama';
 }
 /* ---------- delete data ---------- */
 function M_wipe(k){
- const all=k==='all',lb=S.meta?.lastBackup,age=daysAgo(lb);
+ const all=k==='all',lb=S.meta?.lastBackup,age=daysAgo(lb),l=recList(c=>mapOf(c).size);
  return `<h2>${all?'Set semula penuh?':'Padam semua rekod?'}<small>Tindakan ini tidak boleh dibatalkan</small></h2>
- <p style="margin:0">Akan dipadam: <b>${S.ord.size} pesanan, ${S.tx.size} rekod duit, ${S.cust.size} pelanggan, ${S.clo.size} rekod tutup kedai, ${S.bil.size} bil, ${S.stk.size} barang stok, ${S.tsk.size} tugas</b>${all?', serta tetapan kedai, harga servis, PIN dan QR DuitNow':''}.</p>
+ ${shared()&&!all?`<fieldset class="wh"><legend>Padam di mana?</legend>
+  <label><input type="radio" name="wp_s" value="semua"><span><b>Semua peranti</b><small>Semua telefon, tablet dan komputer yang disambung jadi kosong. Segerak tidak terputus.</small></span></label>
+  <label><input type="radio" name="wp_s" value="ini"><span><b>Peranti ini sahaja</b><small>Segerak dimatikan di sini. Peranti lain tidak berubah, dan rekod kembali jika peranti ini disambung semula.</small></span></label></fieldset>`:''}
+ <p style="margin:0">Akan dipadam: <b>${l||'tiada rekod'}</b>${all?', serta tetapan kedai, harga servis, PIN dan QR DuitNow':''}.</p>
+ ${all?shared()?'<p class="note" style="margin:0">Peranti ini sahaja. Segerak dimatikan di sini, dan rekod kekal di peranti lain.</p>':'':'<p class="note" style="margin:0">Tetapan kedai, harga servis, PIN dan QR kekal.</p>'}
  ${!lb||age>0?`<div class="pay"><b class="bad">${lb?'Sandaran terakhir '+age+' hari lalu.':'Belum ada sandaran.'}</b><span>Buat sandaran dulu supaya data boleh dipulihkan jika perlu.</span><button type="button" class="btn" data-act="backup">Buat sandaran sekarang</button></div>`:'<p class="ok" style="margin:0;font-weight:700">Sandaran sudah dibuat hari ini.</p>'}
  <label>Taip PADAM untuk sahkan<input id="wp_t" autocomplete="off" autocapitalize="characters" placeholder="PADAM"></label>
  <div class="acts"><button type="button" class="btn" data-act="close">Batal</button><button type="button" class="btn red" data-act="dowipe" disabled>${all?'Set semula':'Padam rekod'}</button></div>`;
 }
+const wpScope=()=>mf.querySelector('[name=wp_s]:checked')?.value||'';
+const wpGo=()=>wpOk($('#wp_t')?.value||'')&&(!mf.querySelector('[name=wp_s]')||!!wpScope());
+function wpPaint(){const b=mf.querySelector('[data-act=dowipe]'),s=wpScope();if(!b)return;b.disabled=!wpGo();if(s)b.textContent=s==='semua'?'Padam di semua peranti':'Padam di peranti ini'}
 async function wipe(){
- const k=S.modal?.arg;if(!can()||!wpOk($('#wp_t')?.value||''))return;
+ const k=S.modal?.arg;if(!can()||!wpGo())return;if(wpScope()==='semua')return wipeShop();
  const rec=['orders','tx','cust','closings','arc','stock','bills','tasks','sync','outbox','tomb'],st=k==='all'?STORES:[...rec,'blobs'];
  if(WEB){try{await webClear(k==='all')}catch(e){fail(e);return}if(k==='all')S.unlocked=false;S.k=null;setDrop();dKeep();S.f={};closeModal();toast(k==='all'?'Buku Dobi sudah diset semula.':'Semua rekod sudah dipadam.');location.hash='utama';return}
- try{await itx(st,t=>{for(const n of rec)t.objectStore(n).clear();if(k==='all'){t.objectStore('app').clear();t.objectStore('blobs').clear()}else{const bs=t.objectStore('blobs'),r=bs.getAllKeys();r.onsuccess=()=>{for(const x of r.result)if(x!=='qr')bs.delete(x)}}})}catch(e){fail(e);return}
+ try{await itx(st,t=>{for(const n of rec)t.objectStore(n).clear();if(k==='all'){t.objectStore('app').clear();t.objectStore('blobs').clear()}else noPics(t)})}catch(e){fail(e);return}
  if(k==='all')S.unlocked=false;
  S.k=null;setDrop();dKeep();S.f={};closeModal();await loadAll();bc?.postMessage(1);
  toast(k==='all'?'Buku Dobi sudah diset semula.':'Semua rekod sudah dipadam.');location.hash='utama';
 }
+const noPics=t=>{const bs=t.objectStore('blobs'),r=bs.getAllKeys();r.onsuccess=()=>{for(const x of r.result)if(x!=='qr')bs.delete(x)}};
+/* every device: this one first takes in what the others have, then sends one deletion for each record and stays connected */
+async function wipeShop(){
+ const m=S.modal,b=mf.querySelector('[data-act=dowipe]');b.disabled=true;b.textContent='Menyegerak dahulu…';
+ const up=await syncWait();if(S.modal!==m)return; // closed while waiting: nothing is deleted
+ if(!up){wpPaint();toast('Google Sheet tidak dapat dihubungi. Tiada apa yang dipadam. Cuba lagi bila ada internet.');return}
+ const t0=Date.now(),dl=[];for(const c of SYCOL)for(const r of mapOf(c).values()){const p=c+'/'+r.id;dl.push([Math.max(t0+dl.length,maxF(r)+1,(S.tomb.get(p)||0)+1),p])}
+ const saved=itx([...SYCOL,'arc','outbox','tomb','blobs'],t=>{
+  for(const c of [...SYCOL,'arc'])t.objectStore(c).clear();
+  for(const [n,p] of dl){t.objectStore('tomb').put(n,p);t.objectStore('outbox').put({t:n,p,op:'delete',j:{}},okey(n))}noPics(t)});
+ for(const [n,p] of dl)S.tomb.set(p,n);for(const c of [...SYCOL,'arc'])mapOf(c).clear();S.out+=dl.length; // memory follows at once, as in applyRows
+ try{await saved}catch(e){await loadAll(true).catch(()=>{});wpPaint();fail(e);return}
+ S.k=null;setDrop();dKeep();S.f={};closeModal();bc?.postMessage(1);bump();location.hash='utama';
+ toast(await syncWait()?'Semua rekod sudah dipadam. Peranti lain jadi kosong apabila app dibuka.':'Rekod dipadam di sini. Peranti lain menyusul bila talian ada semula.');
+}
+/* a device that was wiped or restored on its own says on its first page that it is not connected */
+const lostNote=()=>S.mode!=='load'&&syLost()&&!S.sy&&['utama','mula'].includes(S.view)?`<div class="banner row"><span><b>Peranti ini tidak disambung.</b> <span>${own()?'Rekod di sini tidak sampai ke peranti lain.':'Rekod di sini tidak sampai ke peranti lain. Beritahu tuan kedai.'}</span></span>${own()?'<button type="button" class="btn" data-act="gosync">Sambung</button>':''}</div>`:'';
 /* ---------- install ---------- */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1857,7 +1944,7 @@ function render(){
  $('#f_m').innerHTML=`<option value="0">Semua bulan</option>`+MONF.map((m,i)=>`<option value="${i+1}" ${S.M===i+1?'selected':''}>${m}</option>`).join('');
  $('#per').hidden=!(['duit','laporan','bil'].includes(v)&&o);$('#rg').innerHTML=RG.map(([k,n])=>`<button data-rg="${k}" class="${rgOn(k)?'on':''}" aria-pressed="${rgOn(k)}">${n}</button>`).join('');$('#per').classList.toggle('fix',!!S.rg);
  const lb=S.meta?.lastBackup,hasData=S.ord.size+S.tx.size>0,age=daysAgo(lb);
- $('#mode').innerHTML=setNote()+(WEB&&(S.mode==='mem'||wbErr)?`<div class="banner">${S.mode==='mem'?'Buka halaman ini di claude.ai semasa log masuk untuk melihat dan menyimpan rekod kedai.':esc(wbErr)}</div>`:S.mode==='mem'?'<div class="banner">Storan peranti tidak tersedia (mungkin mod peribadi atau inkognito). Data tidak akan disimpan.</div>':
+ $('#mode').innerHTML=lostNote()+setNote()+(WEB&&(S.mode==='mem'||wbErr)?`<div class="banner">${S.mode==='mem'?'Buka halaman ini di claude.ai semasa log masuk untuk melihat dan menyimpan rekod kedai.':esc(wbErr)}</div>`:S.mode==='mem'?'<div class="banner">Storan peranti tidak tersedia (mungkin mod peribadi atau inkognito). Data tidak akan disimpan.</div>':
   S.mode==='db'&&!WEB&&hasData&&!S.sy?.on&&(age===null||age>=7)&&v==='utama'?`<div class="banner row">${lb?'Sandaran terakhir '+age+' hari lalu.':'Belum ada sandaran.'} Data hanya ada dalam peranti ini.<button class="btn" data-act="backup">Buat sandaran</button></div>`:'');
  if(S.mode==='load'){$('#view').innerHTML='<div class="load">Membuka buku dobi…</div>';return}
  const a=document.activeElement,fid=a&&a.id&&$('#view').contains(a)?a.id:null,ss=fid&&'selectionStart' in a?[a.selectionStart,a.selectionEnd]:null;
@@ -1889,7 +1976,7 @@ function openModal(kind,arg,vals){
  const f=mf.querySelector('[autofocus]');if(f&&!vals)f.focus();else if(kind==='pay'&&matchMedia('(min-width:901px)').matches)$('#py_v')?.focus();
 }
 function closeModal(){if(S.modal?.rcUrl)URL.revokeObjectURL(S.modal.rcUrl);S.modal=null;if(dlg.open)dlg.close()}
-dlg.addEventListener('close',()=>{S.modal=null;$('#sy_code')?.remove()});
+dlg.addEventListener('close',()=>{if(dlg.open)return;S.modal=null;$('#sy_code')?.remove()});
 const modalVals=()=>{const v={};for(const e of mf.querySelectorAll('input[id],select[id],textarea[id]'))v[e.id]=e.value;return v};
 function svcRows(o){
  const list=cfg().svc.map(s=>({...s}));
@@ -2074,6 +2161,7 @@ document.addEventListener('click',async e=>{
  if(a==='bank'){bankMv(ds.amt);return}
  if(a==='archive'){el.disabled=true;try{await webArchive()}finally{render()}return}
  if(a==='synow'){syncNow(true);return}
+ if(a==='gosync'){location.hash='tetapan';setTimeout(()=>$('#sync')?.scrollIntoView(),150);return}
  if(a==='syon'){el.disabled=true;try{await syncConnect($('#syUrl').value)}finally{el.disabled=false}return}
  if(a==='syoff'){if(!ds.arm){ds.arm=1;el.textContent='Tekan sekali lagi untuk matikan';return}await syncOff();return}
  if(a==='sycode'){if(S.sy?.on)openModal('sycode');return}
@@ -2085,7 +2173,7 @@ document.addEventListener('click',async e=>{
  if(a==='qr'){const back={kind:'order',arg:S.modal.arg,vals:modalVals()};openModal('qr',back);S.qrBack=back;return}
  if(a==='qrback'){const b=S.qrBack;S.qrBack=null;if(b)openModal('order',b.arg,b.vals);else closeModal();return}
  if(a==='qrdel'){el.disabled=true;await qrDelete();return}
- if(a==='backup'){el.disabled=true;try{await backup()}finally{el.disabled=false}if(S.modal?.kind==='wipe'){const v=$('#wp_t')?.value||'';openModal('wipe',S.modal.arg,{wp_t:v});const b=mf.querySelector('[data-act=dowipe]');if(b)b.disabled=!wpOk(v)}return}
+ if(a==='backup'){el.disabled=true;try{await backup()}finally{el.disabled=false}if(S.modal?.kind==='wipe'){const v=$('#wp_t')?.value||'',sc=wpScope();openModal('wipe',S.modal.arg,{wp_t:v});const c=sc&&mf.querySelector(`[name=wp_s][value=${sc}]`);if(c)c.checked=true;wpPaint()}return}
  if(a==='wipe'){openModal('wipe',ds.k);return}
  if(a==='dowipe'){el.disabled=true;await wipe();return}
  if(a==='dorestore'){el.disabled=true;await restoreAll();return}
@@ -2126,7 +2214,7 @@ mf.addEventListener('submit',e=>{e.preventDefault();const k=S.modal?.kind;if(k==
 mf.addEventListener('change',e=>{if(e.target.id==='t_cat')lastAmt()});
 $('#view').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='kf')kSave();else if(e.target.id==='tf')addTask()});
 mf.addEventListener('change',async e=>{if(e.target.id!=='t_img')return;const f=e.target.files[0];e.target.value='';if(!f)return;const m=S.modal,b=await shrink(f);if(!b){toast('Gambar tidak dapat dibuka. Cuba gambar JPEG atau PNG.');return}if(S.modal!==m)return;if(m.rcUrl)URL.revokeObjectURL(m.rcUrl);m.rcNew=b;m.rcDel=false;m.rcUrl=URL.createObjectURL(b);paintRc()});
-mf.addEventListener('input',e=>{if(e.target.id==='kg_i'){S.kg0=0;kgPaint();return}if(e.target.id==='py_v'){payPaint();return}if(S.modal?.kind==='wipe'){const b=mf.querySelector('[data-act=dowipe]');if(b)b.disabled=!wpOk(e.target.value);return}if(S.modal?.kind!=='order')return;calc();if(e.target.id==='o_name'){const c=[...S.cust.values()].find(x=>x.name.toLowerCase()===e.target.value.trim().toLowerCase());if(c&&c.phone&&!$('#o_phone').value)$('#o_phone').value=c.phone}});
+mf.addEventListener('input',e=>{if(e.target.id==='kg_i'){S.kg0=0;kgPaint();return}if(e.target.id==='py_v'){payPaint();return}if(S.modal?.kind==='wipe'){wpPaint();return}if(S.modal?.kind!=='order')return;calc();if(e.target.id==='o_name'){const c=[...S.cust.values()].find(x=>x.name.toLowerCase()===e.target.value.trim().toLowerCase());if(c&&c.phone&&!$('#o_phone').value)$('#o_phone').value=c.phone}});
 $('#view').addEventListener('input',e=>{const t=e.target;if(t.dataset.dn){const x=S.f.dn=S.f.dn||{};x[t.dataset.dn]=t.value;S.f.cc=String(r2(NOTES.reduce((a,n)=>a+n*Math.max(0,Math.round(num(x[n]))),0)));render();return}if(t.dataset.k){S.k[t.dataset.k]=t.value;if(t.dataset.k==='adj')S.k.dp=0;if(t.id==='k_name'){const c=findCust(t.value,'');if(c&&c.phone&&!S.k.phone){S.k.phone=c.phone;$('#k_phone').value=c.phone}}if(t.id==='k_phone'&&!own()&&!S.k.name.trim()){const c=findCust('',t.value);if(c){S.k.name=c.name;$('#k_name').value=c.name}}kPaint();return}if(t.dataset.kqi){S.k.q[t.dataset.kqi]=t.value;kPaint();return}if(t.dataset.b==='sy'){S.f.sy=t.value;return}if(t.dataset.b){S.f[t.dataset.b]=t.value;render()}else if(t.dataset.d){setDraft(t.dataset.d,t.value)}});
 function picked(t){const f=t.files[0];t.value='';if(!f)return;if(t.id==='qr_file')qrUpload(f);else if(t.id==='rs_file')readBackup(f)}
 document.addEventListener('click',e=>{const t=e.target;if(t.matches?.('#view input[type=file]')&&!t.pk){t.pk=1;t.addEventListener('change',()=>{if(!t.isConnected)picked(t)})}},true);
@@ -2140,7 +2228,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.inst=e;sched()})
 addEventListener('appinstalled',()=>{S.inst=null;sched()});
 
 /* ---------- English: translate rendered Malay text (customer-facing text stays Malay) ---------- */
-const EN={"Perubahan belum disimpan":"Changes not saved","Perubahan tetapan belum disimpan.":"Your settings changes are not saved yet.","Buka Tetapan":"Open Settings","Simpan perubahan tetapan?":"Save your settings changes?","Yang anda ubah tetapi belum simpan:":"Changed but not saved yet:","Buang perubahan":"Discard changes","Perubahan dibatalkan.":"Changes discarded.","Nama pemilik":"Owner's name","No. SSM":"SSM no.","Akaun duit":"Money accounts","Modal permulaan":"Start-up capital","Nama pekerja":"Staff names","Sasaran sehari":"Daily target","Duit apungan dalam laci":"Float kept in the drawer","Lebar kertas resit":"Receipt paper width","Diskaun oleh pekerja":"Discounts by staff","Tetapan mana yang betul?":"Which settings are right?","Peranti ini dan Google Sheet tidak sama":"This device and the Google Sheet differ","Peranti ini":"This device","Pilihan anda digunakan pada semua peranti.":"Your choice is used on every device.","Guna peranti ini":"Use this device","Guna Google Sheet":"Use the Google Sheet","Tetapan peranti ini digunakan pada semua peranti.":"This device's settings are now used on every device.","Tetapan Google Sheet digunakan.":"The Google Sheet's settings are used.","Dikunci. Perubahan tetapan belum disimpan.":"Locked. Your settings changes are not saved yet.","Pesanan ini belum disimpan.":"This order is not saved yet.","Mula pesanan baru":"Start a new order","Sambung pesanan":"Continue order",
+const EN={"Rekod yang anda buka sudah dipadam dari peranti lain.":"The record you had open was deleted on another device.","pesanan, duit masuk dan keluar, gambar resit, pelanggan, bil, stok, tugas dan rekod tutup kedai. Tetapan kedai, harga servis, PIN dan QR kekal. Anda pilih semua peranti atau peranti ini sahaja.":"orders, money in and out, receipt photos, customers, bills, stock, tasks and closing records. Shop settings, service prices, the PIN and the QR stay. You choose all devices or this device only.","semua termasuk tetapan, harga dan QR, pada peranti ini sahaja. Untuk padam satu pesanan atau rekod sahaja, buka rekod itu dan tekan Padam.":"everything including settings, prices and the QR, on this device only. To delete a single order or record, open it and tap Delete.","Padam di mana?":"Delete where?","Semua peranti":"All devices","Peranti ini sahaja":"This device only","Semua telefon, tablet dan komputer yang disambung jadi kosong. Segerak tidak terputus.":"Every connected phone, tablet and computer is emptied. Sync is not interrupted.","Segerak dimatikan di sini. Peranti lain tidak berubah, dan rekod kembali jika peranti ini disambung semula.":"Sync is turned off here. Other devices do not change, and the records come back if this device is connected again.","tiada rekod":"no records","Peranti ini sahaja. Segerak dimatikan di sini, dan rekod kekal di peranti lain.":"This device only. Sync is turned off here, and the records stay on the other devices.","Tetapan kedai, harga servis, PIN dan QR kekal.":"Shop settings, service prices, the PIN and the QR stay.","Padam di semua peranti":"Delete on all devices","Padam di peranti ini":"Delete on this device","Menyegerak dahulu…":"Syncing first…","Google Sheet tidak dapat dihubungi. Tiada apa yang dipadam. Cuba lagi bila ada internet.":"The Google Sheet could not be reached. Nothing was deleted. Try again when there is internet.","Google Sheet tidak dapat dihubungi. Tiada apa yang dipulihkan. Cuba lagi bila ada internet.":"The Google Sheet could not be reached. Nothing was restored. Try again when there is internet.","Semua rekod sudah dipadam. Peranti lain jadi kosong apabila app dibuka.":"All records deleted. The other devices are emptied when the app is opened there.","Rekod dipadam di sini. Peranti lain menyusul bila talian ada semula.":"Records deleted here. The other devices follow once the connection is back.","Semua rekod sudah dipadam dari peranti lain.":"All records were deleted from another device.","Tidak disambung":"Not connected","Peranti ini tidak disambung.":"This device is not connected.","Rekod di sini tidak sampai ke peranti lain.":"Records made here do not reach the other devices.","Rekod di sini tidak sampai ke peranti lain. Beritahu tuan kedai.":"Records made here do not reach the other devices. Tell the shop owner.","Untuk sambung semula: di peranti lain yang masih bersambung, buka Tetapan dan tekan Tunjuk kod sambungan. Kemudian tampal kod itu di bawah.":"To connect again: on another device that is still connected, open Settings and tap Show connection code. Then paste that code below.","Google Sheet menyimpan semua perubahan sebagai sejarah. Jangan padam baris di situ; untuk kosongkan rekod, guna Padam semua rekod di bawah.":"The Google Sheet keeps every change as history. Do not delete lines there; to empty the records, use Delete all records below.","Akan kembali pada semua peranti:":"Will come back on every device:","Rekod yang masih ada tidak berubah. Segerak tidak terputus.":"Records that are still there do not change. Sync is not interrupted.","Semua rekod dalam sandaran ini masih ada. Tiada yang perlu dipulihkan.":"Every record in this backup is still there. Nothing needs restoring.","Pulihkan":"Restore","Sandaran dipulihkan pada semua peranti.":"Backup restored on every device.","Sandaran dipulihkan di sini. Peranti lain menyusul bila talian ada semula.":"Backup restored here. The other devices follow once the connection is back.","Perubahan belum disimpan":"Changes not saved","Perubahan tetapan belum disimpan.":"Your settings changes are not saved yet.","Buka Tetapan":"Open Settings","Simpan perubahan tetapan?":"Save your settings changes?","Yang anda ubah tetapi belum simpan:":"Changed but not saved yet:","Buang perubahan":"Discard changes","Perubahan dibatalkan.":"Changes discarded.","Nama pemilik":"Owner's name","No. SSM":"SSM no.","Akaun duit":"Money accounts","Modal permulaan":"Start-up capital","Nama pekerja":"Staff names","Sasaran sehari":"Daily target","Duit apungan dalam laci":"Float kept in the drawer","Lebar kertas resit":"Receipt paper width","Diskaun oleh pekerja":"Discounts by staff","Tetapan mana yang betul?":"Which settings are right?","Peranti ini dan Google Sheet tidak sama":"This device and the Google Sheet differ","Peranti ini":"This device","Pilihan anda digunakan pada semua peranti.":"Your choice is used on every device.","Guna peranti ini":"Use this device","Guna Google Sheet":"Use the Google Sheet","Tetapan peranti ini digunakan pada semua peranti.":"This device's settings are now used on every device.","Tetapan Google Sheet digunakan.":"The Google Sheet's settings are used.","Dikunci. Perubahan tetapan belum disimpan.":"Locked. Your settings changes are not saved yet.","Pesanan ini belum disimpan.":"This order is not saved yet.","Mula pesanan baru":"Start a new order","Sambung pesanan":"Continue order",
 "Hantar kepada pemilik":"Send to the owner","Rekod tutup kedai (RM)":"Closing records (RM)","Ini pratonton mod pekerja.":"This is a preview of staff mode.","Kembali ke mod pemilik":"Back to owner mode","Ada pesanan belum disimpan":"Unsaved order","Batal pesanan ini":"Cancel this order","Nombor telefon tidak lengkap. Semak, atau kosongkan.":"The phone number is incomplete. Check it, or leave it blank.","Ingatkan":"Remind","Tekan Buat asal pada mesej di bawah skrin sebelum ia hilang.":"Tap Undo on the message at the bottom before it goes.","Atau tekan Semua pesanan, buka pesanan itu dan betulkan.":"Or tap All orders, open the order and correct it.","Jika tidak pasti, tanya pemilik.":"If unsure, ask the owner.","Belum siap":"Not ready yet","Tunai dikira":"Cash counted","Kemas kini tutup kedai":"Update closing","Mula":"Start","Ambil":"Collect","Basuh":"Wash","Cucian":"Laundry","Apa yang perlu dibuat?":"What do you need to do?","Pelanggan hantar cucian":"Customer drops off laundry","Pelanggan datang ambil":"Customer collects","Basuh dan siapkan":"Wash and get ready","Pilih satu.":"Choose one.","Cari pesanan, padankan nombor pada beg, kemudian serah.":"Find the order, match the number on the bag, then hand it over.","Mula dari atas. Tekan butang bila langkah itu selesai.":"Start from the top. Tap the button when that step is done.","Kira duit dalam laci sebelum balik.":"Count the cash in the drawer before you leave.","Kira duit dalam laci sebelum balik":"Count the drawer before you leave","Ada kotoran":"Stained","Luntur":"Colour runs","Koyak atau rosak":"Torn or damaged","Jangan guna pengering":"Do not tumble dry","Gantung":"Hang","Siapa bertugas sekarang?":"Who is on duty now?","Tekan nama anda. Nama ini disimpan pada pesanan dan bayaran yang anda rekod.":"Tap your name. It is saved on the orders and payments you record.","Bertugas:":"On duty:","Tukar":"Change","Timbang, tulis nama, simpan":"Weigh, write the name, save","Tiada pesanan menunggu":"No orders waiting","Tiada yang perlu siap hari ini":"Nothing due today","Sudah ditutup hari ini":"Already closed today","Tanda bila siap":"Tick when done","Lain-lain":"Other","Beli barang guna duit kedai":"Buy something with shop money","Duit masuk selain pesanan":"Money in, not from an order","Semua pesanan":"All orders","Cara guna":"How to use","Berapa kg?":"How many kg?","Letak cucian atas penimbang, kemudian taip nombor yang keluar.":"Put the laundry on the scale, then type the number shown.","Berat dalam kg":"Weight in kg","Padam satu nombor":"Delete one digit","Simpan berat":"Save weight","Taip berat dahulu.":"Enter the weight first.","Pelanggan lama? Tekan nama:":"Existing customer? Tap the name:","Pilih servis dahulu.":"Choose a service first.","Seterusnya":"Next","Ubah berat":"Change weight","Buang servis":"Remove service","Apa yang pelanggan mahu?":"What does the customer want?","Tekan satu atau lebih servis.":"Tap one or more services.","Dipilih":"Chosen","Siapa pelanggan?":"Who is the customer?","Minta nombor telefon supaya kedai boleh beritahu bila cucian siap.":"Ask for a phone number so the shop can say when the laundry is ready.","Berapa beg?":"How many bags?","Janji siap":"Ready by","Semak pakaian. Ada apa-apa?":"Check the clothes. Anything to note?","Tekan jika ada":"Tap if so","cth. kesan kopi di kolar":"e.g. coffee stain on the collar","Bayar sekarang?":"Pay now?","Berapa pelanggan beri? (RM)":"How much did the customer give? (RM)","Tunggu bayaran masuk sebelum tekan Simpan.":"Wait for the payment to arrive before tapping Save.","Pilih cara bayar":"Choose payment","Pesanan disimpan":"Order saved","Belum dibayar.":"Not paid yet.","Tulis nombor ini pada setiap beg:":"Write this number on every bag:","Beri resit kepada pelanggan.":"Give the customer a receipt.","Betulkan":"Correct it","Selesai":"Done","No. slip, nama atau telefon":"Number on the slip, name or phone","Siap untuk diserah":"Ready to hand over","Beritahu pelanggan tarikh siap. Jika sebenarnya sudah siap, tekan Sudah siap.":"Tell the customer the ready date. If it is in fact ready, tap Ready.","Sudah siap":"Ready","Tiada pesanan yang sepadan. Cuba nama atau nombor telefon.":"No matching order. Try the name or phone number.","Serah kepada":"Hand over to","Cari beg dengan nombor ini:":"Find the bag with this number:","Nota:":"Note:","Sudah dibayar penuh.":"Paid in full.","Beg betul. Terima bayaran":"Bag matches. Take payment","Beg betul. Serah":"Bag matches. Hand over","Berikutnya":"Next","siap hari ini":"due today","tiada tarikh":"no date","Pastikan nombor ini ada pada setiap beg:":"Check that this number is on every bag:","Letak di rak cucian siap.":"Put it on the ready shelf.","Beritahu pelanggan.":"Tell the customer.","Hantar WhatsApp":"Send WhatsApp","Tiada nombor telefon. Tunggu pelanggan datang.":"No phone number. Wait for the customer to come.","Belum siap, batalkan":"Not ready, undo","Kiraan disimpan":"Count saved","Kira sekali lagi. Jika masih berbeza, tulis sebabnya untuk pemilik.":"Count once more. If it still differs, write the reason for the owner.","Nota untuk pemilik":"Note for the owner","Kira semula":"Count again","Simpan nota":"Save note","Nota disimpan.":"Note saved.","Kira semua duit dalam laci":"Count all the cash in the drawer","Taip berapa keping bagi setiap duit. App kira jumlahnya.":"Type how many of each note and coin. The app adds them up.","Jumlah tunai (RM)":"Total cash (RM)","Atau taip jumlah terus":"Or type the total","Simpan kiraan":"Save count","Kira duit dalam laci dahulu.":"Count the cash in the drawer first.","Cetak untuk kaunter":"Print for the counter","Cara guna untuk kaunter":"Counter guide","Ikut pekerja":"By staff member","Diterima oleh":"Taken in by","Disiapkan oleh":"Made ready by","Diserah oleh":"Handed over by","Pekerja":"Staff","Mod pekerja menunjukkan satu langkah pada satu masa, supaya orang baru boleh terus bekerja tanpa latihan.":"Staff mode shows one step at a time, so a new person can start work without training.","Nama pekerja, asingkan dengan koma":"Staff names, separated by commas","cth. Siti, Ali":"e.g. Siti, Ali","Pekerja boleh beri diskaun":"Staff can give discounts","Tidak":"No","Ya":"Yes","Nama disimpan pada pesanan, bayaran dan tutup kedai yang mereka buat. Tekan Simpan tetapan selepas mengubah.":"Names are saved on the orders, payments and closings they record. Tap Save settings after a change.","Lihat mod pekerja":"See staff mode","Tekan Pelanggan hantar cucian.":"Tap Customer drops off laundry.","Pilih servis. Timbang jika ikut kg.":"Choose the service. Weigh it if priced by kg.","Isi telefon dan nama. Semak kotoran atau koyak.":"Enter phone and name. Check for stains or tears.","Pilih cara bayar, kemudian Simpan.":"Choose the payment method, then Save.","Tulis nombor pesanan pada setiap beg.":"Write the order number on every bag.","Cucian sudah siap":"Laundry is ready","Tekan Basuh dan siapkan.":"Tap Wash and get ready.","Tekan Mula cuci bila mula, Tandakan siap bila selesai.":"Tap Start washing when you start, Mark ready when finished.","Letak di rak dan hantar WhatsApp.":"Put it on the shelf and send the WhatsApp.","Tekan Pelanggan datang ambil.":"Tap Customer collects.","Cari nombor pada slip, nama atau telefon.":"Search by slip number, name or phone.","Padankan nombor pada beg.":"Match the number on the bag.","Terima bayaran jika belum bayar, kemudian serah.":"Take payment if unpaid, then hand over.","Tekan Tutup kedai.":"Tap Close shop.","Kira duit dalam laci dan simpan.":"Count the drawer and save.","Jika berbeza, kira semula dan tulis sebab.":"If it differs, count again and write why.","Tersilap?":"Made a mistake?","Tekan Batal pada mesej di bawah skrin sebelum ia hilang.":"Tap Undo on the message at the bottom before it goes.","Atau buka pesanan itu dan betulkan. Jika tidak pasti, tanya pemilik.":"Or open the order and correct it. If unsure, ask the owner.","Hari ini":"Today","Kaunter":"Counter","Stok":"Stock","Tugas":"Tasks","Terima":"Take in","Papan":"Board","Ringkasan":"Summary","Rekod":"Records","Bil":"Bills","Terima cucian":"Take in laundry","Ringkasan duit":"Money summary","Bahagian":"Section","Tugas perlu dibuat":"Tasks to do","Pesanan lewat":"Late orders",
 "Pilih servis, isi nama, simpan.":"Pick services, enter the name, save.","Tekan Guna bila ambil dari stor, Tambah bila beli.":"Tap Use when taking from the store, Add when buying.","Kerja kedai yang berulang dan yang sekali sahaja.":"Repeating and one-off shop jobs.",
 "Buku masih kosong. Mula dengan nama kedai, harga servis dan sasaran di Tetapan, kemudian terima pesanan pertama. Rekod dari peranti lain boleh dibawa masuk melalui Segerak atau Pulihkan sandaran di Tetapan.":"The book is still empty. Start with the shop name, service prices and target in Settings, then take in the first order. Records from another device can be brought in with Sync or Restore backup in Settings.",
